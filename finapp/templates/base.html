@@ -45,6 +45,7 @@
 
       const GET_BUDGETS_URL = "{{ url_for('viewbudgets_bp.api_get_budgets') }}";
       const GET_CATEGORIES_URL = "{{ url_for('category_bp.get_categories') }}";
+      const CREATE_CATEGORY_URL = "{{ url_for('category_bp.create_category') }}";
 
       {% if current_user.is_authenticated %}
         const CURRENT_USER = {{ current_user.to_dict()|tojson }};
