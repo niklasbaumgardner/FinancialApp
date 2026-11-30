@@ -1,4 +1,4 @@
-import{a as Vv,b as L,c as eg,d as $v,e as cc,f as zv,g as tg}from"./chunk-BPY2AERY.mjs";import"./chunk-LHMGXUPF.mjs";import{a as fr,b as Gv,d as Dh,e as Uv,f as jv,g as ig,j as Hv}from"./chunk-5K2RSI3Y.mjs";import{b as Ow}from"./chunk-FESJ7L74.mjs";function Rw(i,t){return()=>i.querySelector(t)}function Pw(i,t){return()=>i.querySelectorAll(t)}var oe=class extends $v{constructor(){super();let{queries:t}=this.constructor;if(t)for(let[e,s]of Object.entries(t))s.all?Object.defineProperty(this,e,{get:Pw(this,s.all)}):Object.defineProperty(this,e,{get:Rw(this,s)})}createRenderRoot(){return this}connectedCallback(){super.connectedCallback(),this.init()}init(){}};var sg=class extends oe{static properties={message:{type:String},category:{type:String}};init(){this.removeSelfTask=new fr(()=>this.removeSelf(),5e3,{finalizeBeforeUnload:!0}),this.removeSelfTask.arm()}removeSelf(){this.remove()}render(){return L`<wa-callout variant=${this.category}>
+import{a as Vv,b as L,c as eg,d as $v,e as cc,f as zv,g as tg}from"./chunk-EMTYH5C6.mjs";import"./chunk-LHMGXUPF.mjs";import{a as fr,b as Gv,d as Dh,e as Uv,f as jv,g as ig,j as Hv}from"./chunk-5K2RSI3Y.mjs";import{b as Ow}from"./chunk-FESJ7L74.mjs";function Rw(i,t){return()=>i.querySelector(t)}function Pw(i,t){return()=>i.querySelectorAll(t)}var oe=class extends $v{constructor(){super();let{queries:t}=this.constructor;if(t)for(let[e,s]of Object.entries(t))s.all?Object.defineProperty(this,e,{get:Pw(this,s.all)}):Object.defineProperty(this,e,{get:Rw(this,s)})}createRenderRoot(){return this}connectedCallback(){super.connectedCallback(),this.init()}init(){}};var sg=class extends oe{static properties={message:{type:String},category:{type:String}};init(){this.removeSelfTask=new fr(()=>this.removeSelf(),5e3,{finalizeBeforeUnload:!0}),this.removeSelfTask.arm()}removeSelf(){this.remove()}render(){return L`<wa-callout variant=${this.category}>
       ${this.message}
       <wa-button
         class="icon-button"
@@ -555,7 +555,7 @@ ${s}
               ></wa-icon
             ></wa-button>
           `:""}</span
-    >`}};customElements.define("nb-category",ev);var rt=class extends oe{inputEvent=!1;submitEvent=!0;static queries={dialog:"wa-dialog",submitButton:"wa-button[type='submit']"};show(){customElements.whenDefined("wa-dialog").then(()=>{this.updateComplete.then(()=>{this.dialog.updateComplete.then(()=>{this.dialog.open=!0})})})}hide(){this.dialog.open=!1}handleDialogShow(t){t.target,this.dialog}handleWaHide(t){t.target===this.dialog&&t.target.localName==="wa-option"&&t.preventDefault()}handleInput(){}handleSubmit(){this.submitButton.disabled=!0,this.submitButton.loading=!0}labelTemplate(){return null}contentTemplate(){return null}footerTemplate(){return null}cancelButtonTemplate(){return L`<wa-button
+    >`}};customElements.define("nb-category",ev);var rt=class extends oe{inputEvent=!1;submitEvent=!0;static queries={dialog:"wa-dialog",submitButton:"wa-button[type='submit']"};show(){customElements.whenDefined("wa-dialog").then(()=>{this.updateComplete.then(()=>{this.dialog.updateComplete.then(()=>{this.dialog.open=!0})})})}hide(){this.dialog.open=!1}handleDialogShow(t){t.target,this.dialog}handleWaHide(t){t.target===this.dialog&&t.target.localName==="wa-option"&&t.preventDefault()}handleInput(){}handleSubmit(){setTimeout(()=>{this.submitButton.disabled=!0,this.submitButton.loading=!0})}labelTemplate(){return null}contentTemplate(){return null}footerTemplate(){return null}cancelButtonTemplate(){return L`<wa-button
       class="grow"
       data-dialog="close"
       variant="neutral"
@@ -1256,7 +1256,7 @@ ${s}
         >Cancel</wa-button
       >
     </wa-dialog>`}};customElements.define("nb-previous-paychecks",gv);var fv=class extends oe{static properties={budgets:{type:Array},paychecks:{type:Array},formValid:{type:Boolean}};static queries={form:"form",paycheckName:"#paycheck-name",paycheckAmount:"#paycheck-amount",allBudgets:{all:".all-budgets"},submitButton:"#submit-button"};constructor(){super(),this.formValid=!1}init(){document.addEventListener("CopyFromPaycheck",this)}handleEvent(t){if(t.type==="CopyFromPaycheck"){let e=t.detail.paycheck;this.copyFromPaycheck(e)}}copyFromPaycheck(t){this.paycheckAmount.value=t.total;for(let e of t.transactions){let s=e.budget,n=document.getElementById(`${s.name}${s.id}`);n&&(n.value=e.amount)}this.validateForm()}checkPaycheckName(){return this.paycheckName.value?(this.paycheckName.hint="",!0):(this.paycheckName.hint="Please enter a name for the paycheck.",!1)}checkPaycheckAmount(){let t=this.paycheckAmount.value;if(t!==null){let e=0;for(let s of this.allBudgets)e+=Number(s.value);return t=parseFloat(t).toFixed(2),e=parseFloat(e).toFixed(2),e===t?(this.paycheckAmount.hint="",!0):(this.paycheckAmount.hint=`$${t} is not equal to Budgets amount of $${e}.
-        Difference of $${Math.abs((t-e).toFixed(2))}`,!1)}return!1}validateForm(){let t=this.checkPaycheckName(),e=this.checkPaycheckAmount(),s=this.form.checkValidity();this.formValid=t&&e&&s}handleSubmitClick(){this.submitButton.disabled=!0,this.submitButton.loading=!0}budegtsTemplate(){return this.budgets.flatMap(t=>[L`<wa-input
+        Difference of $${Math.abs((t-e).toFixed(2))}`,!1)}return!1}validateForm(){let t=this.checkPaycheckName(),e=this.checkPaycheckAmount(),s=this.form.checkValidity();this.formValid=t&&e&&s}handleSubmitClick(){setTimeout(()=>{this.submitButton.disabled=!0,this.submitButton.loading=!0})}budegtsTemplate(){return this.budgets.flatMap(t=>[L`<wa-input
           label=${t.name}
           type="number"
           step=".01"
@@ -2505,4 +2505,4 @@ ${s}
 
       ${this.transactionsTemplate()}
     </div>`}};customElements.define("nb-view-external-transactions",Bv);
-//# sourceMappingURL=nb.RBCYUJ6U.mjs.map
+//# sourceMappingURL=nb.B72SVRK5.mjs.map

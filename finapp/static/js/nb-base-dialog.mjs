@@ -46,8 +46,10 @@ export class BaseDialog extends NikElement {
 
   handleSubmit() {
     // Disable submit button so form can only be submitted once
-    this.submitButton.disabled = true;
-    this.submitButton.loading = true;
+    setTimeout(() => {
+      this.submitButton.disabled = true;
+      this.submitButton.loading = true;
+    });
   }
 
   labelTemplate() {
