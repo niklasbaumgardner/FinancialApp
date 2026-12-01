@@ -58,6 +58,7 @@ const result = await buildFunction({
   outExtension: { ".js": ".mjs" },
   metafile: true,
   sourcemap: true,
+  external: ["*.ttf"],
 
   plugins: [
     cleanPlugin(),

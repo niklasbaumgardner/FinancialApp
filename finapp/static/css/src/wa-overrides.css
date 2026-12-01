@@ -78,6 +78,9 @@ html {
   );
 
   --wa-font-weight-extrabold: calc(100 + var(--wa-font-weight-bold));
+
+  --wa-font-family-body: "nb-DMSans", ui-sans-serif, system-ui, sans-serif;
+  --wa-font-family-heading: "nb-DMSans", ui-sans-serif, system-ui, sans-serif;
 }
 
 wa-data-grid,
