@@ -1,4 +1,4 @@
-import{a as Vv,b as L,c as eg,d as $v,e as cc,f as zv,g as tg}from"./chunk-EMTYH5C6.mjs";import"./chunk-LHMGXUPF.mjs";import{a as fr,b as Gv,d as Dh,e as Uv,f as jv,g as ig,j as Hv}from"./chunk-5K2RSI3Y.mjs";import{b as Ow}from"./chunk-FESJ7L74.mjs";function Rw(i,t){return()=>i.querySelector(t)}function Pw(i,t){return()=>i.querySelectorAll(t)}var oe=class extends $v{constructor(){super();let{queries:t}=this.constructor;if(t)for(let[e,s]of Object.entries(t))s.all?Object.defineProperty(this,e,{get:Pw(this,s.all)}):Object.defineProperty(this,e,{get:Rw(this,s)})}createRenderRoot(){return this}connectedCallback(){super.connectedCallback(),this.init()}init(){}};var sg=class extends oe{static properties={message:{type:String},category:{type:String}};init(){this.removeSelfTask=new fr(()=>this.removeSelf(),5e3,{finalizeBeforeUnload:!0}),this.removeSelfTask.arm()}removeSelf(){this.remove()}render(){return L`<wa-callout variant=${this.category}>
+import{a as Vv,b as L,c as eg,d as $v,e as cc,f as zv,g as tg}from"./chunk-BPY2AERY.mjs";import"./chunk-LHMGXUPF.mjs";import{a as fr,b as Gv,d as Dh,e as Uv,f as jv,g as ig,j as Hv}from"./chunk-5K2RSI3Y.mjs";import{b as Ow}from"./chunk-FESJ7L74.mjs";function Rw(i,t){return()=>i.querySelector(t)}function Pw(i,t){return()=>i.querySelectorAll(t)}var oe=class extends $v{constructor(){super();let{queries:t}=this.constructor;if(t)for(let[e,s]of Object.entries(t))s.all?Object.defineProperty(this,e,{get:Pw(this,s.all)}):Object.defineProperty(this,e,{get:Rw(this,s)})}createRenderRoot(){return this}connectedCallback(){super.connectedCallback(),this.init()}init(){}};var sg=class extends oe{static properties={message:{type:String},category:{type:String}};init(){this.removeSelfTask=new fr(()=>this.removeSelf(),5e3,{finalizeBeforeUnload:!0}),this.removeSelfTask.arm()}removeSelf(){this.remove()}render(){return L`<wa-callout variant=${this.category}>
       ${this.message}
       <wa-button
         class="icon-button"
@@ -524,38 +524,7 @@ ${s}
           <div id="chart"></div>
         </div>
       </div>
-    </wa-details>`}};customElements.define("nb-budgets-line-chart",Jb);var NV=Vv`
-  /* --row-height becomes a floor, not the height. */
-  [part~="body"] .row,
-  .row-main {
-    height: auto;
-    min-height: var(--row-height);
-  }
-
-  /* Plain-string cells ellipse on one line by default. */
-  .cell-content-text {
-    overflow: visible;
-    white-space: normal;
-    text-overflow: clip;
-    overflow-wrap: anywhere;
-  }
-`,Qb=class extends tg{size="s";static css=[...tg.css,NV];async connectedCallback(){super.connectedCallback(),await customElements.whenDefined("wa-data-grid");let t=Array.from(document.styleSheets).map(s=>Array.from(s.cssRules).map(n=>n.cssText).join(`
-`)).join(`
-`),e=new CSSStyleSheet;e.replaceSync(t),this.shadowRoot.adoptedStyleSheets=[e,...this.shadowRoot.adoptedStyleSheets]}firstUpdated(t){super.firstUpdated(t);let e=this.virtualizer.virtualizer;e?.setOptions({...e.options,measureElement:(s,n)=>{let a=n?.borderBoxSize?.[0];return Math.round(a?a.blockSize:s.getBoundingClientRect().height)}})}updated(t){super.updated(t);for(let e of this.shadowRoot.querySelectorAll('[part~="body"] .row[data-index]'))this.virtualizer.measureElement(e)}};customElements.define("nb-data-grid",Qb);var ev=class extends oe{static properties={name:{type:String},color:{type:String},size:{type:String},removable:{type:Boolean}};constructor(){super(),this.removable=!1}handleRemoveClick(){this.dispatchEvent(new CustomEvent("wa-remove",{bubbles:!0,cancelable:!1,composed:!0}))}render(){return L`<span class="tag ${this.color}" part="base"
-      ><span>${this.name}</span>${this.removable?L`
-            <wa-button
-              class="tag__remove"
-              appearance="plain"
-              @click=${this.handleRemoveClick}
-              tabindex="-1"
-              ><wa-icon
-                name="system/close-large-line"
-                library="remix"
-                label="Remove"
-              ></wa-icon
-            ></wa-button>
-          `:""}</span
-    >`}};customElements.define("nb-category",ev);var rt=class extends oe{inputEvent=!1;submitEvent=!0;static queries={dialog:"wa-dialog",submitButton:"wa-button[type='submit']"};show(){customElements.whenDefined("wa-dialog").then(()=>{this.updateComplete.then(()=>{this.dialog.updateComplete.then(()=>{this.dialog.open=!0})})})}hide(){this.dialog.open=!1}handleDialogShow(t){t.target,this.dialog}handleWaHide(t){t.target===this.dialog&&t.target.localName==="wa-option"&&t.preventDefault()}handleInput(){}handleSubmit(){setTimeout(()=>{this.submitButton.disabled=!0,this.submitButton.loading=!0})}labelTemplate(){return null}contentTemplate(){return null}footerTemplate(){return null}cancelButtonTemplate(){return L`<wa-button
+    </wa-details>`}};customElements.define("nb-budgets-line-chart",Jb);var rt=class extends oe{inputEvent=!1;submitEvent=!0;static queries={dialog:"wa-dialog",submitButton:"wa-button[type='submit']"};show(){customElements.whenDefined("wa-dialog").then(()=>{this.updateComplete.then(()=>{this.dialog.updateComplete.then(()=>{this.dialog.open=!0})})})}hide(){this.dialog.open=!1}handleDialogShow(t){t.target,this.dialog}handleWaHide(t){t.target===this.dialog&&t.target.localName==="wa-option"&&t.preventDefault()}handleInput(){}handleSubmit(){setTimeout(()=>{this.submitButton.disabled=!0,this.submitButton.loading=!0})}labelTemplate(){return null}contentTemplate(){return null}footerTemplate(){return null}cancelButtonTemplate(){return L`<wa-button
       class="grow"
       data-dialog="close"
       variant="neutral"
@@ -570,73 +539,28 @@ ${s}
       <div class="wa-cluster w-full" slot="footer">
         ${this.footerTemplate()}
       </div>
-    </wa-dialog>`}};var tv=class extends rt{static properties={transaction:{type:Object}};static queries={dialog:"wa-dialog",deleteButton:"#delete-button",form:"form"};async handleTransactionDelete(){this.deleteButton.loading=!0,this.deleteButton.disabled=!0,await fetch(this.transaction.delete_url,{method:"DELETE"}),this.dispatchEvent(new CustomEvent("RequestNewPages",{bubbles:!0,composed:!0,detail:{greaterThanCurrentPage:!0}})),document.dispatchEvent(new CustomEvent("DeleteTransaction",{bubbles:!0,composed:!0,detail:{transaction:this.transaction}})),this.remove()}render(){return L`<wa-dialog label="Delete Transaction">
-      <div class="wa-stack">
-        <b>Are you sure you want to delete this transaction?</b>
-        <div class="wa-split">
-          <p>Name:</p>
-          <b>${this.transaction.name}</b>
-        </div>
-        <div class="wa-split">
-          <p>Amount:</p>
-          <b
-            ><wa-format-number
-              type="currency"
-              currency="USD"
-              value=${this.transaction.amount}
-              lang="en-US"
-            ></wa-format-number
-          ></b>
-        </div>
-        <div class="wa-split">
-          <p>User:</p>
-          <b>${this.transaction.user.username}</b>
-        </div>
-        <div class="wa-split">
-          <p>Date:</p>
-          <b>
-            <wa-format-date
-              month="long"
-              day="numeric"
-              year="numeric"
-              date="${this.transaction.date}T00:00:00"
-            ></wa-format-date>
-          </b>
-        </div>
-        <div class="wa-split">
-          <p>Categories:</p>
-          <div class="wa-cluster gap-(--wa-space-2xs)!">
-            ${this.transaction.categories.map(t=>L`<nb-category
-                  name="${t.category.name}"
-                  color="${t.category.color}"
-                ></nb-category>`)}
-          </div>
-        </div>
-      </div>
-      <div class="wa-cluster w-full" slot="footer">
-        <wa-button
-          id="close-button"
-          class="grow"
-          variant="neutral"
-          appearance="outlined"
-          data-dialog="close"
-          >Cancel</wa-button
-        ><wa-button
-          id="delete-button"
-          class="grow"
-          variant="danger"
-          @click=${this.handleTransactionDelete}
-          >Delete</wa-button
-        >
-      </div>
-    </wa-dialog>`}};customElements.define("nb-delete-transaction",tv);var xh=class extends zv{firstUpdated(){super.firstUpdated(),this.updateFilteredOptions()}};customElements.define("nb-combobox",xh);var iv=class extends xh{constructor(){super(),this.getTag=this.getTagFunction}getTagFunction(t,e){let s=t.querySelector("nb-category");return L`<nb-category
+    </wa-dialog>`}};var xh=class extends zv{firstUpdated(){super.firstUpdated(),this.updateFilteredOptions()}};customElements.define("nb-combobox",xh);var Qb=class extends oe{static properties={name:{type:String},color:{type:String},size:{type:String},removable:{type:Boolean}};constructor(){super(),this.removable=!1}handleRemoveClick(){this.dispatchEvent(new CustomEvent("wa-remove",{bubbles:!0,cancelable:!1,composed:!0}))}render(){return L`<span class="tag ${this.color}" part="base"
+      ><span>${this.name}</span>${this.removable?L`
+            <wa-button
+              class="tag__remove"
+              appearance="plain"
+              @click=${this.handleRemoveClick}
+              tabindex="-1"
+              ><wa-icon
+                name="system/close-large-line"
+                library="remix"
+                label="Remove"
+              ></wa-icon
+            ></wa-button>
+          `:""}</span
+    >`}};customElements.define("nb-category",Qb);var ev=class extends xh{constructor(){super(),this.getTag=this.getTagFunction}getTagFunction(t,e){let s=t.querySelector("nb-category");return L`<nb-category
       name=${s.name}
       color=${s.color}
       removable
     ></nb-category>`}handleTagRemove(t,e){if(t.stopPropagation(),this.disabled)return;this.valueHasChanged=!0,this.hasInteracted=!0;let s=e;if(!s){let n=t.target.closest("nb-category");if(n){let a=this.shadowRoot?.querySelector('[part="tags"]');if(a){let o=Array.from(a.children).indexOf(n);o>=0&&o<this.selectedOptions.length&&(s=this.selectedOptions[o])}}}s&&(this.toggleOptionSelection(s,!1),this.updateComplete.then(()=>{this.dispatchEvent(new InputEvent("input",{bubbles:!0,composed:!0})),this.dispatchEvent(new Event("change",{bubbles:!0,composed:!0}))}))}render(){let t=super.render();return L`<link
         href=${STATIC_FILE_MAP["nb-category"]}
         rel="stylesheet"
-      />${t}`}};customElements.define("nb-base-combobox",iv);var sv=class extends oe{static properties={categories:{type:Array},value:{type:Array},selected:{type:Array},size:{type:String}};static get queries(){return{select:"nb-base-combobox"}}get value(){let t=this.select?.value;return t||[]}init(){this.categories.sort((t,e)=>t.name.localeCompare(e.name))}render(){return L`<nb-base-combobox
+      />${t}`}};customElements.define("nb-base-combobox",ev);var tv=class extends oe{static properties={categories:{type:Array},value:{type:Array},selected:{type:Array},size:{type:String}};static get queries(){return{select:"nb-base-combobox"}}get value(){let t=this.select?.value;return t||[]}init(){this.categories.sort((t,e)=>t.name.localeCompare(e.name))}render(){return L`<nb-base-combobox
       label="Select Categories"
       name="categories"
       max-options-visible="0"
@@ -648,7 +572,7 @@ ${s}
             ?selected=${this.selected?.includes(t.id)}
             ><nb-category name="${t.name}" color="${t.color}"></nb-category
           ></wa-option>`)}</nb-base-combobox
-    >`}};customElements.define("nb-categories-select",sv);var nv=class extends rt{static properties={pendingTransaction:{type:Object}};static queries={dialog:"wa-dialog",deleteButton:"#delete-button",form:"form"};async handleTransactionDelete(){this.deleteButton.loading=!0,this.deleteButton.disabled=!0;let t=await fetch(this.pendingTransaction.delete_pending_transaction_url,{method:"POST"}),{pending_transactions:e}=await t.json();document.dispatchEvent(new CustomEvent("UpdatePendingTransactions",{bubbles:!0,composed:!0,detail:{pendingTransactions:e}})),this.remove()}render(){return L`<wa-dialog label="Discard Pending Transaction">
+    >`}};customElements.define("nb-categories-select",tv);var iv=class extends rt{static properties={pendingTransaction:{type:Object}};static queries={dialog:"wa-dialog",deleteButton:"#delete-button",form:"form"};async handleTransactionDelete(){this.deleteButton.loading=!0,this.deleteButton.disabled=!0;let t=await fetch(this.pendingTransaction.delete_pending_transaction_url,{method:"POST"}),{pending_transactions:e}=await t.json();document.dispatchEvent(new CustomEvent("UpdatePendingTransactions",{bubbles:!0,composed:!0,detail:{pendingTransactions:e}})),this.remove()}render(){return L`<wa-dialog label="Discard Pending Transaction">
       <div class="wa-stack">
         <b>Are you sure you want to discard this transaction?</b>
         <div class="wa-split">
@@ -694,7 +618,7 @@ ${s}
           >Discard</wa-button
         >
       </div>
-    </wa-dialog>`}};customElements.define("nb-delete-pending-transaction",nv);var av=class extends oe{static properties={transaction:{type:Object},budgets:{type:Array},categories:{type:Array},sharedUsers:{type:Array}};static queries={form:"form",budgetsSelect:"#budgets-select",usersSelect:"#user-select",categoriesSelect:"nb-categories-select",submitButton:"#submit-button",discardButton:"#discard-button",nameInput:"#name",dateInput:"#date",amountInput:"#amount"};get selectedBudget(){let t=this.budgetsSelect?.value;return t?this.budgets.find(s=>s.id==t):null}init(){this.budgets.sort((t,e)=>t.name.localeCompare(e.name))}openCategoriesModal(){document.querySelector("nb-category-modal").show()}getPotentialCategories(){let t=[];for(let e of this.categories){let s=e.name.toLowerCase(),n=this.transaction.name.toLowerCase(),a=this.transaction.account.name.toLowerCase();(s.includes(n)||s.includes(a)||n.includes(s)||a.includes(s))&&t.push(e.id)}return t}async handleTransactionAdd(){if(!this.form.reportValidity())return;this.submitButton.loading=!0,this.submitButton.disabled=!0,this.discardButton.disabled=!0;let t=new FormData(this.form),e=await fetch(this.transaction.convert_pending_transaction_url,{method:"POST",body:t}),{transaction:s,pending_transactions:n}=await e.json();document.dispatchEvent(new CustomEvent("AddTransaction",{bubbles:!0,composed:!0,detail:{transaction:s}})),document.dispatchEvent(new CustomEvent("UpdateBudgets",{bubbles:!0})),this.updatePendingTransactions(n)}async handleTransactionDiscard(){this.deletePendingTransactionModal||(this.deletePendingTransactionModal=document.createElement("nb-delete-pending-transaction"),this.deletePendingTransactionModal.pendingTransaction=this.transaction,document.body.appendChild(this.deletePendingTransactionModal)),this.deletePendingTransactionModal.show()}updatePendingTransactions(t){document.dispatchEvent(new CustomEvent("UpdatePendingTransactions",{bubbles:!0,composed:!0,detail:{pendingTransactions:t}}))}async budgetChange(){if(!this.selectedBudget)return;let t=[this.selectedBudget.user];t.push(...this.selectedBudget.shared_users),t.sort((e,s)=>e.username.localeCompare(s.username)),this.sharedUsers=t}toggleSentenceCase(){let t=this.nameInput.value;t.charAt(1)===t.charAt(1).toUpperCase()?this.nameInput.value=t.charAt(0).toUpperCase()+t.slice(1).toLowerCase():this.nameInput.value=t.toUpperCase()}budgetOptionsTemplate(){return this.budgets.map(t=>L`<wa-option
+    </wa-dialog>`}};customElements.define("nb-delete-pending-transaction",iv);var sv=class extends oe{static properties={transaction:{type:Object},budgets:{type:Array},categories:{type:Array},sharedUsers:{type:Array}};static queries={form:"form",budgetsSelect:"#budgets-select",usersSelect:"#user-select",categoriesSelect:"nb-categories-select",submitButton:"#submit-button",discardButton:"#discard-button",nameInput:"#name",dateInput:"#date",amountInput:"#amount"};get selectedBudget(){let t=this.budgetsSelect?.value;return t?this.budgets.find(s=>s.id==t):null}init(){this.budgets.sort((t,e)=>t.name.localeCompare(e.name))}openCategoriesModal(){document.querySelector("nb-category-modal").show()}getPotentialCategories(){let t=[];for(let e of this.categories){let s=e.name.toLowerCase(),n=this.transaction.name.toLowerCase(),a=this.transaction.account.name.toLowerCase();(s.includes(n)||s.includes(a)||n.includes(s)||a.includes(s))&&t.push(e.id)}return t}async handleTransactionAdd(){if(!this.form.reportValidity())return;this.submitButton.loading=!0,this.submitButton.disabled=!0,this.discardButton.disabled=!0;let t=new FormData(this.form),e=await fetch(this.transaction.convert_pending_transaction_url,{method:"POST",body:t}),{transaction:s,pending_transactions:n}=await e.json();document.dispatchEvent(new CustomEvent("AddTransaction",{bubbles:!0,composed:!0,detail:{transaction:s}})),document.dispatchEvent(new CustomEvent("UpdateBudgets",{bubbles:!0})),this.updatePendingTransactions(n)}async handleTransactionDiscard(){this.deletePendingTransactionModal||(this.deletePendingTransactionModal=document.createElement("nb-delete-pending-transaction"),this.deletePendingTransactionModal.pendingTransaction=this.transaction,document.body.appendChild(this.deletePendingTransactionModal)),this.deletePendingTransactionModal.show()}updatePendingTransactions(t){document.dispatchEvent(new CustomEvent("UpdatePendingTransactions",{bubbles:!0,composed:!0,detail:{pendingTransactions:t}}))}async budgetChange(){if(!this.selectedBudget)return;let t=[this.selectedBudget.user];t.push(...this.selectedBudget.shared_users),t.sort((e,s)=>e.username.localeCompare(s.username)),this.sharedUsers=t}toggleSentenceCase(){let t=this.nameInput.value;t.charAt(1)===t.charAt(1).toUpperCase()?this.nameInput.value=t.charAt(0).toUpperCase()+t.slice(1).toLowerCase():this.nameInput.value=t.toUpperCase()}budgetOptionsTemplate(){return this.budgets.map(t=>L`<wa-option
           value=${t.id}
           ?selected=${t.id===this.transaction.budget_id}
           ><span>${t.name}</span> (${new Intl.NumberFormat(void 0,{style:"currency",currency:"USD"}).format(t.total)})</wa-option
@@ -827,7 +751,7 @@ ${s}
           >
         </div>
       </div>
-    </wa-details>`:null}};customElements.define("nb-pending-transaction",av);var rv=class{constructor(){addEventListener("UpdateBudgets",this)}handleEvent(t){t.type==="UpdateBudgets"&&this.#e()}async#e(){let t=await fetch(GET_BUDGETS_URL),{budgets:e,active:s,inactive:n}=await t.json();document.dispatchEvent(new CustomEvent("BudgetsUpdated",{bubbles:!0,detail:{budgets:e,active:s,inactive:n}}))}},UY=new rv;var Sh=class extends rt{static properties={budgets:{type:Array},categories:{type:Array},sharedUsers:{type:Array},pendingTransactions:{type:Array}};static queries={dialog:"wa-dialog",form:"form",budgetsSelect:"#budgets-select",usersSelect:"#user-select",submitButton:"#add-transaction-button",nameInput:"#name",tabGroup:"wa-tab-group",pendingTabPanel:"#pending",refreshPendingButton:"#refresh-pending-transactions",pendingTransactionEls:{all:"nb-pending-transaction"}};get selectedBudget(){let t=this.budgetsSelect?.value;return t?this.budgets.find(s=>s.id==t):null}get showPendingTransactions(){return CURRENT_USER.credentials?.exists||this.pendingTransactions.length}constructor(){super(),this.pendingTransactions=[]}init(){this.budgets.sort((t,e)=>t.name.localeCompare(e.name)),document.addEventListener("BudgetsUpdated",this)}handleEvent(t){if(t.type==="BudgetsUpdated"){let{active:e}=t.detail;this.updateBudgets(e)}}updateBudgets(t){t.sort((e,s)=>e.name.localeCompare(s.name)),this.budgets=[],this.budgets=t,this.requestUpdate(),this.updateComplete.then(()=>{this.budgetsSelect.selectedOptions[0]?.updateDefaultLabel()&&this.budgetsSelect.selectionChanged()})}reset(){this.submitButton.loading=!1,this.submitButton.disabled=!1,this.sharedUsers=[],this.form.reset(),this.hide()}async handleTransactionAdd(){if(!this.form.reportValidity())return;this.submitButton.loading=!0,this.submitButton.disabled=!0;let t=new FormData(this.form),e=await fetch(this.selectedBudget.add_transaction_url,{method:"POST",body:t}),{transaction:s}=await e.json();document.dispatchEvent(new CustomEvent("AddTransaction",{bubbles:!0,composed:!0,detail:{transaction:s}})),document.dispatchEvent(new CustomEvent("UpdateBudgets",{bubbles:!0})),this.reset()}async budgetChange(){if(!this.selectedBudget)return;let t=[this.selectedBudget.user];t.push(...this.selectedBudget.shared_users),t.sort((e,s)=>e.username.localeCompare(s.username)),this.sharedUsers=t}openCategoriesModal(){document.querySelector("nb-category-modal").show()}budgetOptionsTemplate(){return this.budgets.map(t=>L`<wa-option value=${t.id}
+    </wa-details>`:null}};customElements.define("nb-pending-transaction",sv);var nv=class{constructor(){addEventListener("UpdateBudgets",this)}handleEvent(t){t.type==="UpdateBudgets"&&this.#e()}async#e(){let t=await fetch(GET_BUDGETS_URL),{budgets:e,active:s,inactive:n}=await t.json();document.dispatchEvent(new CustomEvent("BudgetsUpdated",{bubbles:!0,detail:{budgets:e,active:s,inactive:n}}))}},FY=new nv;var Sh=class extends rt{static properties={budgets:{type:Array},categories:{type:Array},sharedUsers:{type:Array},pendingTransactions:{type:Array}};static queries={dialog:"wa-dialog",form:"form",budgetsSelect:"#budgets-select",usersSelect:"#user-select",submitButton:"#add-transaction-button",nameInput:"#name",tabGroup:"wa-tab-group",pendingTabPanel:"#pending",refreshPendingButton:"#refresh-pending-transactions",pendingTransactionEls:{all:"nb-pending-transaction"}};get selectedBudget(){let t=this.budgetsSelect?.value;return t?this.budgets.find(s=>s.id==t):null}get showPendingTransactions(){return CURRENT_USER.credentials?.exists||this.pendingTransactions.length}constructor(){super(),this.pendingTransactions=[]}init(){this.budgets.sort((t,e)=>t.name.localeCompare(e.name)),document.addEventListener("BudgetsUpdated",this)}handleEvent(t){if(t.type==="BudgetsUpdated"){let{active:e}=t.detail;this.updateBudgets(e)}}updateBudgets(t){t.sort((e,s)=>e.name.localeCompare(s.name)),this.budgets=[],this.budgets=t,this.requestUpdate(),this.updateComplete.then(()=>{this.budgetsSelect.selectedOptions[0]?.updateDefaultLabel()&&this.budgetsSelect.selectionChanged()})}reset(){this.submitButton.loading=!1,this.submitButton.disabled=!1,this.sharedUsers=[],this.form.reset(),this.hide()}async handleTransactionAdd(){if(!this.form.reportValidity())return;this.submitButton.loading=!0,this.submitButton.disabled=!0;let t=new FormData(this.form),e=await fetch(this.selectedBudget.add_transaction_url,{method:"POST",body:t}),{transaction:s}=await e.json();document.dispatchEvent(new CustomEvent("AddTransaction",{bubbles:!0,composed:!0,detail:{transaction:s}})),document.dispatchEvent(new CustomEvent("UpdateBudgets",{bubbles:!0})),this.reset()}async budgetChange(){if(!this.selectedBudget)return;let t=[this.selectedBudget.user];t.push(...this.selectedBudget.shared_users),t.sort((e,s)=>e.username.localeCompare(s.username)),this.sharedUsers=t}openCategoriesModal(){document.querySelector("nb-category-modal").show()}budgetOptionsTemplate(){return this.budgets.map(t=>L`<wa-option value=${t.id}
           ><span>${t.name}</span> (${new Intl.NumberFormat(void 0,{style:"currency",currency:"USD"}).format(t.total)})</wa-option
         >`)}budgetsTemplate(){return L`<nb-combobox
       label="Select Budget"
@@ -938,7 +862,83 @@ ${s}
       @wa-after-show=${this.handleDialogShow}
       @wa-hide=${this.handleWaHide}
       >${this.tabGroupTemplate()} ${this.footerTemplate()}
-    </wa-dialog>`}};customElements.define("nb-add-transaction",Sh);var ov=class extends Sh{static properties={transaction:{type:Object}};static queries={dialog:"wa-dialog",form:"form",budgetsSelect:"#budgets-select",usersSelect:"#user-select",categoriesSelect:"nb-categories-select",submitButton:"#submit-button",nameInput:"#name",dateInput:"#date",amountInput:"#amount"};get selectedBudget(){let t=this.budgetsSelect?.value;return(!t||!this.budgetsSelect)&&(t=this.transaction.budget_id),this.budgets.find(s=>s.id==t)}init(){let t=[this.selectedBudget.user];t.push(...this.selectedBudget.shared_users),t.sort((e,s)=>e.username.localeCompare(s.username)),this.sharedUsers=t,document.addEventListener("BudgetsUpdated",this)}handleEvent(t){if(t.type==="BudgetsUpdated"){let{budgets:e}=t.detail;this.updateBudgets(e)}}updateBudgets(t){t.sort((e,s)=>e.name.localeCompare(s.name)),this.budgets=[],this.budgets=t,this.requestUpdate(),this.updateComplete.then(()=>{this.budgetsSelect.selectedOptions[0]?.updateDefaultLabel()&&this.budgetsSelect.selectionChanged()})}reset(){this.submitButton.loading=!1,this.submitButton.disabled=!1,this.hide()}categoriesChange(t,e){let s=new Set(t),n=new Set(e),a=Array.from(n.difference(s)),r=Array.from(s.difference(n));return{categoriesAdded:a,categoriesDeleted:r}}async handleTransactionAdd(){if(!this.form.reportValidity())return;this.submitButton.loading=!0,this.submitButton.disabled=!0;let t=this.transaction.categories.map(l=>l.category_id),e=this.categoriesSelect.value,{categoriesAdded:s,categoriesDeleted:n}=this.categoriesChange(t,e);if(this.nameInput.value===this.transaction.name&&this.dateInput.value===this.transaction.date&&this.amountInput.value==this.transaction.amount&&this.budgetsSelect.value==this.transaction.budget_id&&this.usersSelect.value==this.transaction.user_id&&!s.length&&!n.length){this.reset();return}let a=new FormData(this.form);for(let l of s)a.append("categoriesAdded",l);for(let l of n)a.append("categoriesDeleted",l);let r=await fetch(this.transaction.edit_url,{method:"POST",body:a}),{transaction:o}=await r.json();this.transaction=o,document.dispatchEvent(new CustomEvent("UpdateTransaction",{bubbles:!0,composed:!0,detail:{transaction:o}})),document.dispatchEvent(new CustomEvent("UpdateBudgets",{bubbles:!0})),this.reset()}budgetOptionsTemplate(){return this.budgets.map(t=>L`<wa-option
+    </wa-dialog>`}};customElements.define("nb-add-transaction",Sh);var NV=Vv`
+  /* --row-height becomes a floor, not the height. */
+  [part~="body"] .row,
+  .row-main {
+    height: auto;
+    min-height: var(--row-height);
+  }
+
+  /* Plain-string cells ellipse on one line by default. */
+  .cell-content-text {
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+`,av=class extends tg{size="s";static css=[...tg.css,NV];async connectedCallback(){super.connectedCallback(),await customElements.whenDefined("wa-data-grid");let t=Array.from(document.styleSheets).map(s=>Array.from(s.cssRules).map(n=>n.cssText).join(`
+`)).join(`
+`),e=new CSSStyleSheet;e.replaceSync(t),this.shadowRoot.adoptedStyleSheets=[e,...this.shadowRoot.adoptedStyleSheets]}firstUpdated(t){super.firstUpdated(t);let e=this.virtualizer.virtualizer;e?.setOptions({...e.options,measureElement:(s,n)=>{let a=n?.borderBoxSize?.[0];return Math.round(a?a.blockSize:s.getBoundingClientRect().height)}})}updated(t){super.updated(t);for(let e of this.shadowRoot.querySelectorAll('[part~="body"] .row[data-index]'))this.virtualizer.measureElement(e)}};customElements.define("nb-data-grid",av);var rv=class extends rt{static properties={transaction:{type:Object}};static queries={dialog:"wa-dialog",deleteButton:"#delete-button",form:"form"};async handleTransactionDelete(){this.deleteButton.loading=!0,this.deleteButton.disabled=!0,await fetch(this.transaction.delete_url,{method:"DELETE"}),this.dispatchEvent(new CustomEvent("RequestNewPages",{bubbles:!0,composed:!0,detail:{greaterThanCurrentPage:!0}})),document.dispatchEvent(new CustomEvent("DeleteTransaction",{bubbles:!0,composed:!0,detail:{transaction:this.transaction}})),this.remove()}render(){return L`<wa-dialog label="Delete Transaction">
+      <div class="wa-stack">
+        <b>Are you sure you want to delete this transaction?</b>
+        <div class="wa-split">
+          <p>Name:</p>
+          <b>${this.transaction.name}</b>
+        </div>
+        <div class="wa-split">
+          <p>Amount:</p>
+          <b
+            ><wa-format-number
+              type="currency"
+              currency="USD"
+              value=${this.transaction.amount}
+              lang="en-US"
+            ></wa-format-number
+          ></b>
+        </div>
+        <div class="wa-split">
+          <p>User:</p>
+          <b>${this.transaction.user.username}</b>
+        </div>
+        <div class="wa-split">
+          <p>Date:</p>
+          <b>
+            <wa-format-date
+              month="long"
+              day="numeric"
+              year="numeric"
+              date="${this.transaction.date}T00:00:00"
+            ></wa-format-date>
+          </b>
+        </div>
+        <div class="wa-split">
+          <p>Categories:</p>
+          <div class="wa-cluster gap-(--wa-space-2xs)!">
+            ${this.transaction.categories.map(t=>L`<nb-category
+                  name="${t.category.name}"
+                  color="${t.category.color}"
+                ></nb-category>`)}
+          </div>
+        </div>
+      </div>
+      <div class="wa-cluster w-full" slot="footer">
+        <wa-button
+          id="close-button"
+          class="grow"
+          variant="neutral"
+          appearance="outlined"
+          data-dialog="close"
+          >Cancel</wa-button
+        ><wa-button
+          id="delete-button"
+          class="grow"
+          variant="danger"
+          @click=${this.handleTransactionDelete}
+          >Delete</wa-button
+        >
+      </div>
+    </wa-dialog>`}};customElements.define("nb-delete-transaction",rv);var ov=class extends Sh{static properties={transaction:{type:Object}};static queries={dialog:"wa-dialog",form:"form",budgetsSelect:"#budgets-select",usersSelect:"#user-select",categoriesSelect:"nb-categories-select",submitButton:"#submit-button",nameInput:"#name",dateInput:"#date",amountInput:"#amount"};get selectedBudget(){let t=this.budgetsSelect?.value;return(!t||!this.budgetsSelect)&&(t=this.transaction.budget_id),this.budgets.find(s=>s.id==t)}init(){let t=[this.selectedBudget.user];t.push(...this.selectedBudget.shared_users),t.sort((e,s)=>e.username.localeCompare(s.username)),this.sharedUsers=t,document.addEventListener("BudgetsUpdated",this)}handleEvent(t){if(t.type==="BudgetsUpdated"){let{budgets:e}=t.detail;this.updateBudgets(e)}}updateBudgets(t){t.sort((e,s)=>e.name.localeCompare(s.name)),this.budgets=[],this.budgets=t,this.requestUpdate(),this.updateComplete.then(()=>{this.budgetsSelect.selectedOptions[0]?.updateDefaultLabel()&&this.budgetsSelect.selectionChanged()})}reset(){this.submitButton.loading=!1,this.submitButton.disabled=!1,this.hide()}categoriesChange(t,e){let s=new Set(t),n=new Set(e),a=Array.from(n.difference(s)),r=Array.from(s.difference(n));return{categoriesAdded:a,categoriesDeleted:r}}async handleTransactionAdd(){if(!this.form.reportValidity())return;this.submitButton.loading=!0,this.submitButton.disabled=!0;let t=this.transaction.categories.map(l=>l.category_id),e=this.categoriesSelect.value,{categoriesAdded:s,categoriesDeleted:n}=this.categoriesChange(t,e);if(this.nameInput.value===this.transaction.name&&this.dateInput.value===this.transaction.date&&this.amountInput.value==this.transaction.amount&&this.budgetsSelect.value==this.transaction.budget_id&&this.usersSelect.value==this.transaction.user_id&&!s.length&&!n.length){this.reset();return}let a=new FormData(this.form);for(let l of s)a.append("categoriesAdded",l);for(let l of n)a.append("categoriesDeleted",l);let r=await fetch(this.transaction.edit_url,{method:"POST",body:a}),{transaction:o}=await r.json();this.transaction=o,document.dispatchEvent(new CustomEvent("UpdateTransaction",{bubbles:!0,composed:!0,detail:{transaction:o}})),document.dispatchEvent(new CustomEvent("UpdateBudgets",{bubbles:!0})),this.reset()}budgetOptionsTemplate(){return this.budgets.map(t=>L`<wa-option
           value=${t.id}
           ?selected=${t.id===this.transaction.budget_id}
           ><span>${t.name}</span> (${new Intl.NumberFormat(void 0,{style:"currency",currency:"USD"}).format(t.total)})</wa-option
@@ -1101,7 +1101,7 @@ ${s}
       page=${(this.isFiltered?this.filteredPage:this.currentPage)-1}
       .filters=${this.filters}
       .sort=${this.sort}
-    ></nb-data-grid>`}};customElements.define("nb-transactions-grid",cv);var kw={1:"January",2:"February",3:"March",4:"April",5:"May",6:"June",7:"July",8:"August",9:"September",10:"October",11:"November",12:"December"},uv=class extends oe{dataCache={};static properties={data:{type:Array}};static queries={spendingGridEl:"#spending-by-budget-grid",netSpendingSelect:"#netSpendingSelect"};get currentSelection(){return this.key?JSON.parse(this.key):null}get key(){return this.netSpendingSelect?.value}get cellColorRules(){return{"text-greater-than-zero":"x > 0","text-less-than-zero":"x < 0"}}getCurrentURL(t){let e="";return(this.currentSelection?.month||this.currentSelection?.year)&&(e="?"+new URLSearchParams(this.currentSelection).toString()),`${t}${e}`}async init(){this.startDate=new Date(START_DATE+"T00:00:00"),await this.updateComplete,await this.getData(),this.createWaDataGrid()}async handleEvent(){this.dataCache[this.key]||await this.getData(),this.updateSpendingGrid()}parseData(t){let{income:e,spent:s}=t,n={};for(let[r,o,l]of e){o.total=NaN;let c=n[r.id],u=c?.categories?.[o.id];c?(u?u.in+=l:(o.in=l,o.out=0,c.categories[o.id]=o),c.in+=l):(r.categories={},r.in=0,r.out=0,o.in=0,o.out=0,o.in+=l,r.categories[o.id]=o,r.in+=l,n[r.id]=r)}for(let[r,o,l]of s){o.total=NaN;let c=n[r.id],u=c?.categories?.[o.id];c?(u?u.out+=l:(o.in=0,o.out=l,c.categories[o.id]=o),c.out+=l):(r.categories={},r.in=0,r.out=0,o.in=0,o.out=0,o.out+=l,r.categories[o.id]=o,r.out+=l,n[r.id]=r)}let a=Object.values(n).map(r=>(r.categories=Object.values(r.categories).sort((o,l)=>o.name.localeCompare(l.name)),r.categories.forEach(o=>{o.net=o.in+o.out}),r)).sort((r,o)=>r.name.localeCompare(o.name));this.dataCache[this.key]=a}async getData(){let e=await(await fetch(GET_BUDGET_SPENDING_URL+"?"+new URLSearchParams(this.currentSelection))).json();this.parseData(e)}updateSpendingGrid(){this.spendingGridEl.data=this.dataCache[this.key]}optionsTemplate(){let t=new Date,e=this.startDate.getFullYear(),s=t.getFullYear(),n=[];for(let a=e;a<=s;a++){let r=a===e?this.startDate.getMonth()+1:1,o=a===s?t.getMonth()+1:12;for(let l=r;l<=o;l++){let c=a===s?`${kw[l]}`:`${kw[l]} ${a}`,u=L`<wa-option
+    ></nb-data-grid>`}};customElements.define("nb-transactions-grid",cv);var kw={1:"January",2:"February",3:"March",4:"April",5:"May",6:"June",7:"July",8:"August",9:"September",10:"October",11:"November",12:"December"},uv=class extends oe{dataCache={};static properties={data:{type:Array}};static queries={spendingGridEl:"#spending-by-budget-grid",netSpendingSelect:"#netSpendingSelect"};get currentSelection(){return this.key?JSON.parse(this.key):null}get key(){return this.netSpendingSelect?.value}get cellColorRules(){return{"text-greater-than-zero":"x > 0","text-less-than-zero":"x < 0"}}getCurrentURL(t){let e="";return(this.currentSelection?.month||this.currentSelection?.year)&&(e="?"+new URLSearchParams(this.currentSelection).toString()),`${t}${e}`}async init(){this.startDate=new Date(START_DATE+"T00:00:00"),await this.updateComplete,await this.getData(),this.createWaDataGrid()}async handleEvent(){this.dataCache[this.key]||await this.getData(),this.updateSpendingGrid()}parseDataWithCategories(t){let{income:e,spent:s}=t,n={};for(let[r,o,l]of e){o.total=NaN;let c=n[r.id],u=c?.categories?.[o.id];c?(u?u.in+=l:(o.in=l,o.out=0,c.categories[o.id]=o),c.in+=l):(r.categories={},r.in=0,r.out=0,o.in=0,o.out=0,o.in+=l,r.categories[o.id]=o,r.in+=l,n[r.id]=r)}for(let[r,o,l]of s){o.total=NaN;let c=n[r.id],u=c?.categories?.[o.id];c?(u?u.out+=l:(o.in=0,o.out=l,c.categories[o.id]=o),c.out+=l):(r.categories={},r.in=0,r.out=0,o.in=0,o.out=0,o.out+=l,r.categories[o.id]=o,r.out+=l,n[r.id]=r)}let a=Object.values(n).map(r=>(r.categories=Object.values(r.categories).sort((o,l)=>o.name.localeCompare(l.name)),r.categories.forEach(o=>{o.net=o.in+o.out}),r)).sort((r,o)=>r.name.localeCompare(o.name));this.dataCache[this.key]=a}parseData(t){let{income:e,spent:s}=t,n={};for(let[r,o]of e){let l=n[r.id];l?l.in+=o:(r.in=0,r.out=0,r.in+=o,n[r.id]=r)}for(let[r,o]of s){let l=n[r.id];l?l.out+=o:(r.in=0,r.out=0,r.out+=o,n[r.id]=r)}let a=Object.values(n).map(r=>(r.net=r.in+r.out,r)).sort((r,o)=>r.name.localeCompare(o.name));this.dataCache[this.key]=a}async getData(){let e=await(await fetch(GET_BUDGET_SPENDING_URL+"?"+new URLSearchParams(this.currentSelection))).json();this.parseData(e)}updateSpendingGrid(){this.spendingGridEl.data=this.dataCache[this.key]}optionsTemplate(){let t=new Date,e=this.startDate.getFullYear(),s=t.getFullYear(),n=[];for(let a=e;a<=s;a++){let r=a===e?this.startDate.getMonth()+1:1,o=a===s?t.getMonth()+1:12;for(let l=r;l<=o;l++){let c=a===s?`${kw[l]}`:`${kw[l]} ${a}`,u=L`<wa-option
           value=${JSON.stringify({month:l,year:a,ytd:!1})}
           ?selected=${l===o&&a===s}
           >${c}</wa-option
@@ -2505,4 +2505,4 @@ ${s}
 
       ${this.transactionsTemplate()}
     </div>`}};customElements.define("nb-view-external-transactions",Bv);
-//# sourceMappingURL=nb.B72SVRK5.mjs.map
+//# sourceMappingURL=nb.ZBDDXOVP.mjs.map

@@ -43,7 +43,7 @@ def api_get_spending_by_budget() -> dict[str, list[list[dict[str, int | str]]]]:
     year = request.args.get("year", 0, type=int)
     ytd = request.args.get("ytd") == "true"
 
-    return transaction_queries.get_net_spending_by_budget_and_category(
+    return transaction_queries.get_net_spending_by_budget(
         year=year, month=month, ytd=ytd
     )
 

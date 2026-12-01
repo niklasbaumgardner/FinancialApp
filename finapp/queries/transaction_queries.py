@@ -1036,6 +1036,45 @@ def get_net_spending_by_budget_and_category(year=None, month=None, ytd=None):
     }
 
 
+def get_net_spending_by_budget(year=None, month=None, ytd=None):
+    if ytd:
+        month = None
+
+    budget_ids = {b.id for b in budget_queries.get_budgets_for_user(current_user.id)}
+    spent_stmt = (
+        select(Budget, func.sum(Transaction.amount))
+        .where(and_(Budget.id.in_(budget_ids), Transaction.amount < 0))
+        .join(Transaction, Transaction.budget_id == Budget.id)
+        .group_by(Budget.id)
+    )
+
+    if year:
+        spent_stmt = spent_stmt.where(extract("year", Transaction.date) == year)
+    if month:
+        spent_stmt = spent_stmt.where(extract("month", Transaction.date) == month)
+
+    spent_data = db.session.execute(spent_stmt).unique().all()
+
+    income_stmt = (
+        select(Budget, func.sum(Transaction.amount))
+        .where(and_(Budget.id.in_(budget_ids), Transaction.amount > 0))
+        .join(Transaction, Transaction.budget_id == Budget.id)
+        .group_by(Budget.id)
+    )
+
+    if year:
+        income_stmt = income_stmt.where(extract("year", Transaction.date) == year)
+    if month:
+        income_stmt = income_stmt.where(extract("month", Transaction.date) == month)
+
+    income_data = db.session.execute(income_stmt).unique().all()
+
+    return {
+        "spent": [[b.to_dict(), a] for b, a in spent_data],
+        "income": [[b.to_dict(), a] for b, a in income_data],
+    }
+
+
 def get_total_spent(year, month):
     condition = Transaction.amount < 0
     return __get_net_spending__(condition=condition, year=year, month=month)

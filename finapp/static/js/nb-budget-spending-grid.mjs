@@ -1,7 +1,7 @@
 import { html } from "lit";
-import "./nb-transactions-grid.mjs";
 import "./nb-add-transaction.mjs";
 import "./nb-data-grid.mjs";
+import "./nb-transactions-grid.mjs";
 import { NikElement } from "./nik-element.mjs";
 
 const MONTHS = {
@@ -77,7 +77,7 @@ class BudgetSpendingGrid extends NikElement {
     this.updateSpendingGrid();
   }
 
-  parseData(data) {
+  parseDataWithCategories(data) {
     let { income, spent } = data;
 
     let budgets = {};
@@ -148,6 +148,49 @@ class BudgetSpendingGrid extends NikElement {
         b.categories.forEach((c) => {
           c.net = c.in + c.out;
         });
+        return b;
+      })
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    this.dataCache[this.key] = parsed;
+  }
+
+  parseData(data) {
+    let { income, spent } = data;
+
+    let budgets = {};
+
+    for (let [b, a] of income) {
+      let budget = budgets[b.id];
+
+      if (budget) {
+        budget.in += a;
+      } else {
+        b.in = 0;
+        b.out = 0;
+
+        b.in += a;
+        budgets[b.id] = b;
+      }
+    }
+
+    for (let [b, a] of spent) {
+      let budget = budgets[b.id];
+
+      if (budget) {
+        budget.out += a;
+      } else {
+        b.in = 0;
+        b.out = 0;
+
+        b.out += a;
+        budgets[b.id] = b;
+      }
+    }
+
+    const parsed = Object.values(budgets)
+      .map((b) => {
+        b.net = b.in + b.out;
         return b;
       })
       .sort((a, b) => a.name.localeCompare(b.name));
