@@ -1,6 +1,11 @@
 import { NikElement } from "./nik-element.mjs";
 import { html } from "lit";
 
+const currency = new Intl.NumberFormat(undefined, {
+  style: "currency",
+  currency: "USD",
+});
+
 export class Transfer extends NikElement {
   static properties = {
     budgets: { type: Array },
@@ -35,10 +40,7 @@ export class Transfer extends NikElement {
     return this.sourceOptions.map(
       (b) =>
         html`<wa-option value=${b.id}
-          ><span>${b.name}</span> (${new Intl.NumberFormat(undefined, {
-            style: "currency",
-            currency: "USD",
-          }).format(b.total)})</wa-option
+          ><span>${b.name}</span> (${currency.format(b.total)})</wa-option
         >`,
     );
   }
@@ -60,10 +62,7 @@ export class Transfer extends NikElement {
     return this.destOptions.map(
       (b) =>
         html`<wa-option value=${b.id}
-          ><span>${b.name}</span> (${new Intl.NumberFormat(undefined, {
-            style: "currency",
-            currency: "USD",
-          }).format(b.total)})</wa-option
+          ><span>${b.name}</span> (${currency.format(b.total)})</wa-option
         >`,
     );
   }

@@ -1,6 +1,11 @@
 import { BaseDialog } from "./nb-base-dialog.mjs";
 import { html } from "lit";
 
+const currency = new Intl.NumberFormat(undefined, {
+  style: "currency",
+  currency: "USD",
+});
+
 export class MoveTransactionModal extends BaseDialog {
   static properties = {
     transaction: { type: Object },
@@ -67,10 +72,9 @@ export class MoveTransactionModal extends BaseDialog {
         ${moveableBudgets.map(
           (budget) =>
             html`<wa-option value=${budget.id}
-              ><span>${budget.name}</span> (${new Intl.NumberFormat(undefined, {
-                style: "currency",
-                currency: "USD",
-              }).format(budget.total)})</wa-option
+              ><span>${budget.name}</span> (${currency.format(
+                budget.total,
+              )})</wa-option
             >`,
         )}
       </nb-combobox>`;

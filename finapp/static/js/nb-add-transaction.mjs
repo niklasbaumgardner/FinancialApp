@@ -4,12 +4,17 @@ import "./nb-categories-select.mjs";
 import "./nb-pending-transaction.mjs";
 import "./budgets.mjs";
 
+const currency = new Intl.NumberFormat(undefined, {
+  style: "currency",
+  currency: "USD",
+});
 export class AddTransactionModal extends BaseDialog {
   static properties = {
     budgets: { type: Array },
     categories: { type: Array },
     sharedUsers: { type: Array },
     pendingTransactions: { type: Array },
+    pendingTabShown: { type: Boolean },
   };
 
   static queries = {
@@ -145,10 +150,7 @@ export class AddTransactionModal extends BaseDialog {
     return this.budgets.map(
       (b) =>
         html`<wa-option value=${b.id}
-          ><span>${b.name}</span> (${new Intl.NumberFormat(undefined, {
-            style: "currency",
-            currency: "USD",
-          }).format(b.total)})</wa-option
+          ><span>${b.name}</span> (${currency.format(b.total)})</wa-option
         >`,
     );
   }
@@ -222,7 +224,14 @@ export class AddTransactionModal extends BaseDialog {
 
   tabGroupTemplate() {
     if (this.showPendingTransactions) {
-      return html`<wa-tab-group id="transactions-tab-group">
+      return html`<wa-tab-group
+        id="transactions-tab-group"
+        @wa-tab-show=${(e) => {
+          if (e.detail.name === "pending") {
+            this.pendingTabShown = true;
+          }
+        }}
+      >
         <wa-tab panel="new">New Transaction</wa-tab>
         <wa-tab panel="pending"
           >Pending Transactions (${this.pendingTransactions.length})</wa-tab
@@ -308,6 +317,10 @@ export class AddTransactionModal extends BaseDialog {
   }
 
   pendingTransactionsTemplate() {
+    if (!this.pendingTabShown) {
+      return;
+    }
+
     return this.pendingTransactions.map(
       (t) =>
         html`<nb-pending-transaction

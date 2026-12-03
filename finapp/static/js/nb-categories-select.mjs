@@ -4,10 +4,37 @@ import { Combobox } from "./nb-combobox.mjs";
 import { NikElement } from "./nik-element.mjs";
 import "./nb-category.mjs";
 
+let sheetPromise;
+function getCategorySheet() {
+  sheetPromise ??= fetch(STATIC_FILE_MAP["nb-category"])
+    .then((r) => r.text())
+    .then((css) => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(css);
+      return sheet;
+    })
+    .catch((e) => {
+      sheetPromise = null;
+      throw e;
+    });
+  return sheetPromise;
+}
+getCategorySheet();
+
 export class BaseCombobox extends Combobox {
   constructor() {
     super();
     this.getTag = this.getTagFunction;
+  }
+
+  async connectedCallback() {
+    super.connectedCallback();
+
+    let categorySheet = await getCategorySheet();
+    this.shadowRoot.adoptedStyleSheets = [
+      categorySheet,
+      ...this.shadowRoot.adoptedStyleSheets,
+    ];
   }
 
   getTagFunction(slOption, index) {
@@ -56,15 +83,6 @@ export class BaseCombobox extends Combobox {
         );
       });
     }
-  }
-
-  render() {
-    let template = super.render();
-
-    return html`<link
-        href=${STATIC_FILE_MAP["nb-category"]}
-        rel="stylesheet"
-      />${template}`;
   }
 }
 

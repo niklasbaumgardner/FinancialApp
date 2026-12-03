@@ -3,12 +3,18 @@ import "./nb-categories-select.mjs";
 import { NikElement } from "./nik-element.mjs";
 import "./nb-delete-pending-transaction.mjs";
 
+const currency = new Intl.NumberFormat(undefined, {
+  style: "currency",
+  currency: "USD",
+});
+
 export class PendingTransaction extends NikElement {
   static properties = {
     transaction: { type: Object },
     budgets: { type: Array },
     categories: { type: Array },
     sharedUsers: { type: Array },
+    expanded: { type: Boolean },
   };
 
   static queries = {
@@ -148,10 +154,7 @@ export class PendingTransaction extends NikElement {
         html`<wa-option
           value=${b.id}
           ?selected=${b.id === this.transaction.budget_id}
-          ><span>${b.name}</span> (${new Intl.NumberFormat(undefined, {
-            style: "currency",
-            currency: "USD",
-          }).format(b.total)})</wa-option
+          ><span>${b.name}</span> (${currency.format(b.total)})</wa-option
         >`,
     );
   }
@@ -195,12 +198,94 @@ export class PendingTransaction extends NikElement {
     >`;
   }
 
+  bodyTemplate() {
+    if (!this.expanded) {
+      return null;
+    }
+
+    return html`<div class="wa-stack">
+      <form class="wa-stack">
+        <input
+          name="return-transaction"
+          type="text"
+          class="hidden!"
+          value="True"
+          hidden
+        />
+        <div class="wa-stack">
+          <wa-button
+            @click=${this.toggleSentenceCase}
+            variant="brand"
+            appearance="outlined"
+            size="xs"
+            >Toggle sentence case</wa-button
+          >
+          <wa-input
+            size="s"
+            label="Name"
+            class="grow"
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Spent too much?"
+            autocomplete="niklas"
+            value=${this.transaction.name}
+            required
+          ></wa-input>
+          <div class="wa-cluster flex-nowrap!">
+            <wa-input
+              size="s"
+              label="Amount"
+              class="grow min-w-[0]"
+              type="number"
+              step=".01"
+              id="amount"
+              name="amount"
+              placeholder="0.00"
+              autocomplete="niklas"
+              value=${this.transaction.amount}
+              required
+            ></wa-input>
+            <wa-input
+              size="s"
+              label="Date"
+              class="grow min-w-min"
+              type="date"
+              id="date"
+              name="date"
+              value=${this.transaction.date}
+              required
+            ></wa-input>
+          </div>
+        </div>
+        ${this.budgetsTemplate()} ${this.sharedUsersSelectTemplate()}
+        <nb-categories-select
+          size="s"
+          .selected=${this.getPotentialCategories()}
+          .categories=${this.categories}
+        ></nb-categories-select>
+      </form>
+      <div class="wa-cluster w-full">
+        <wa-button
+          size="s"
+          id="submit-button"
+          class="grow"
+          variant="brand"
+          @click=${this.handleTransactionAdd}
+          >Add Transaction</wa-button
+        >
+      </div>
+    </div>`;
+  }
+
   render() {
     if (!this.transaction.id) {
       return null;
     }
 
-    return html`<wa-details name="pending-transaction"
+    return html`<wa-details
+      name="pending-transaction"
+      @wa-show=${() => (this.expanded = true)}
       ><div class="wa-stack gap-(--wa-space-xs)! w-full" slot="summary">
         <span
           ><b class="wa-split"
@@ -236,79 +321,7 @@ export class PendingTransaction extends NikElement {
           >Discard This Transaction</wa-button
         >
       </div>
-      <div class="wa-stack">
-        <form class="wa-stack">
-          <input
-            name="return-transaction"
-            type="text"
-            class="hidden!"
-            value="True"
-            hidden
-          />
-          <div class="wa-stack">
-            <wa-button
-              @click=${this.toggleSentenceCase}
-              variant="brand"
-              appearance="outlined"
-              size="xs"
-              >Toggle sentence case</wa-button
-            >
-            <wa-input
-              size="s"
-              label="Name"
-              class="grow"
-              type="text"
-              id="name"
-              name="name"
-              placeholder="Spent too much?"
-              autocomplete="niklas"
-              value=${this.transaction.name}
-              required
-            ></wa-input>
-            <div class="wa-cluster flex-nowrap!">
-              <wa-input
-                size="s"
-                label="Amount"
-                class="grow min-w-[0]"
-                type="number"
-                step=".01"
-                id="amount"
-                name="amount"
-                placeholder="0.00"
-                autocomplete="niklas"
-                value=${this.transaction.amount}
-                required
-              ></wa-input>
-              <wa-input
-                size="s"
-                label="Date"
-                class="grow min-w-min"
-                type="date"
-                id="date"
-                name="date"
-                value=${this.transaction.date}
-                required
-              ></wa-input>
-            </div>
-          </div>
-          ${this.budgetsTemplate()} ${this.sharedUsersSelectTemplate()}
-          <nb-categories-select
-            size="s"
-            .selected=${this.getPotentialCategories()}
-            .categories=${this.categories}
-          ></nb-categories-select>
-        </form>
-        <div class="wa-cluster w-full">
-          <wa-button
-            size="s"
-            id="submit-button"
-            class="grow"
-            variant="brand"
-            @click=${this.handleTransactionAdd}
-            >Add Transaction</wa-button
-          >
-        </div>
-      </div>
+      ${this.bodyTemplate()}
     </wa-details>`;
   }
 }

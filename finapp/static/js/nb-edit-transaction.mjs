@@ -3,6 +3,11 @@ import "./nb-categories-select.mjs";
 import { AddTransactionModal } from "./nb-add-transaction.mjs";
 import "./budgets.mjs";
 
+const currency = new Intl.NumberFormat(undefined, {
+  style: "currency",
+  currency: "USD",
+});
+
 export class EditTransactionModal extends AddTransactionModal {
   static properties = {
     transaction: { type: Object },
@@ -154,10 +159,7 @@ export class EditTransactionModal extends AddTransactionModal {
         html`<wa-option
           value=${b.id}
           ?selected=${b.id === this.transaction.budget_id}
-          ><span>${b.name}</span> (${new Intl.NumberFormat(undefined, {
-            style: "currency",
-            currency: "USD",
-          }).format(b.total)})</wa-option
+          ><span>${b.name}</span> (${currency.format(b.total)})</wa-option
         >`,
     );
   }
