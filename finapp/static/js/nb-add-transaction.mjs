@@ -51,6 +51,17 @@ export class AddTransactionModal extends BaseDialog {
     document.addEventListener("BudgetsUpdated", this);
   }
 
+  show() {
+    super.show();
+
+    const now = Date.now();
+    const oneHour = 60 * 60 * 1000;
+    if (this.previousOpen && now - this.previousOpen > oneHour) {
+      this.handleRefreshPendingTransactionsClick();
+    }
+    this.previousOpen = now;
+  }
+
   handleEvent(event) {
     switch (event.type) {
       case "BudgetsUpdated": {
