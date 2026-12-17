@@ -1,4 +1,4 @@
-import{a as $v,b as L,c as eg,d as zv,e as cc,f as Gv,g as tg}from"./chunk-EMTYH5C6.mjs";import"./chunk-LHMGXUPF.mjs";import{a as fr,b as Uv,d as Dh,e as jv,f as Hv,g as ig,j as Wv}from"./chunk-5K2RSI3Y.mjs";import{b as _w}from"./chunk-FESJ7L74.mjs";function Fw(i,t){return()=>i.querySelector(t)}function Bw(i,t){return()=>i.querySelectorAll(t)}var oe=class extends zv{constructor(){super();let{queries:t}=this.constructor;if(t)for(let[e,s]of Object.entries(t))s.all?Object.defineProperty(this,e,{get:Bw(this,s.all)}):Object.defineProperty(this,e,{get:Fw(this,s)})}createRenderRoot(){return this}connectedCallback(){super.connectedCallback(),this.init()}init(){}};var sg=class extends oe{static properties={message:{type:String},category:{type:String}};init(){this.removeSelfTask=new fr(()=>this.removeSelf(),5e3,{finalizeBeforeUnload:!0}),this.removeSelfTask.arm()}removeSelf(){this.remove()}render(){return L`<wa-callout variant=${this.category}>
+import{a as $v,b as L,c as eg,d as zv,e as cc,f as Gv,g as tg}from"./chunk-APYH5K4X.mjs";import"./chunk-LHMGXUPF.mjs";import{a as fr,b as Uv,d as Dh,e as jv,f as Hv,g as ig,j as Wv}from"./chunk-5K2RSI3Y.mjs";import{b as _w}from"./chunk-FESJ7L74.mjs";function Fw(i,t){return()=>i.querySelector(t)}function Bw(i,t){return()=>i.querySelectorAll(t)}var oe=class extends zv{constructor(){super();let{queries:t}=this.constructor;if(t)for(let[e,s]of Object.entries(t))s.all?Object.defineProperty(this,e,{get:Bw(this,s.all)}):Object.defineProperty(this,e,{get:Fw(this,s)})}createRenderRoot(){return this}connectedCallback(){super.connectedCallback(),this.init()}init(){}};var sg=class extends oe{static properties={message:{type:String},category:{type:String}};init(){this.removeSelfTask=new fr(()=>this.removeSelf(),5e3,{finalizeBeforeUnload:!0}),this.removeSelfTask.arm()}removeSelf(){this.remove()}render(){return L`<wa-callout variant=${this.category}>
       ${this.message}
       <wa-button
         class="icon-button"
@@ -2507,4 +2507,4 @@ ${s}
 
       ${this.transactionsTemplate()}
     </div>`}};customElements.define("nb-view-external-transactions",Vv);
-//# sourceMappingURL=nb.OG2WYAK7.mjs.map
+//# sourceMappingURL=nb.VIRFDBXA.mjs.map
