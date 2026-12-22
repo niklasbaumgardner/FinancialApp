@@ -275,11 +275,7 @@ export class Transaction extends NikElement {
       </div>
       <div class="wa-cluster gap-(--wa-space-2xs)!">
         ${this.transaction.categories.map(
-          (c) =>
-            html`<nb-category
-              name="${c.category.name}"
-              color="${c.category.color}"
-            ></nb-category>`,
+          (c) => html`<nb-category .category=${c.category}></nb-category>`,
         )}
       </div>
     </div>`;
@@ -329,7 +325,6 @@ export class Transaction extends NikElement {
       </div>
 
       <nb-categories-select
-        .categories=${this.categories}
         .selected=${this.transaction.categories.map((c) => c.category_id)}
       ></nb-categories-select>
     </form>`;

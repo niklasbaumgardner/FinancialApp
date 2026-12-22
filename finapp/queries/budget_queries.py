@@ -91,7 +91,7 @@ def can_user_modify_budgets(budget_ids, user_id) -> bool:
         budget_ids = set(budget_ids)
 
     stmt = (
-        select(func.count(Budget.id))
+        select(Budget.id)
         .outerjoin(SharedBudget, Budget.id == SharedBudget.budget_id)
         .where(
             and_(
@@ -103,9 +103,9 @@ def can_user_modify_budgets(budget_ids, user_id) -> bool:
             ),
         )
     )
-    budget_count = db.session.execute(stmt).scalar_one()
+    budget_count = db.session.execute(stmt).scalars()
 
-    return budget_count == len(budget_ids)
+    return set(budget_count) == budget_ids
 
 
 def can_modify_budgets(budget_ids: set[int]) -> bool:

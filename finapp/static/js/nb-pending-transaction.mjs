@@ -2,19 +2,15 @@ import { html } from "lit";
 import "./nb-categories-select.mjs";
 import { NikElement } from "./nik-element.mjs";
 import "./nb-delete-pending-transaction.mjs";
-
-const currency = new Intl.NumberFormat(undefined, {
-  style: "currency",
-  currency: "USD",
-});
+import "./nb-budgets-select.mjs";
+import { g } from "./global.mjs";
 
 export class PendingTransaction extends NikElement {
   static properties = {
     transaction: { type: Object },
-    budgets: { type: Array },
-    categories: { type: Array },
     sharedUsers: { type: Array },
     expanded: { type: Boolean },
+    selectedCategories: { type: Array },
   };
 
   static queries = {
@@ -29,29 +25,20 @@ export class PendingTransaction extends NikElement {
     amountInput: "#amount",
   };
 
-  get selectedBudget() {
-    let currentBudgetId = this.budgetsSelect?.value;
-    if (!currentBudgetId) {
-      return null;
-    }
-
-    let budget = this.budgets.find((b) => b.id == currentBudgetId);
-    return budget;
-  }
-
-  init() {
-    this.budgets.sort((a, b) => a.name.localeCompare(b.name));
-  }
-
   openCategoriesModal() {
     document.querySelector("nb-category-modal").show();
   }
 
-  getPotentialCategories() {
-    let selectedCategories = [];
+  init() {
+    this.getPotentialCategories();
+  }
 
-    for (let categorie of this.categories) {
-      let lowerCategoryName = categorie.name.toLowerCase();
+  async getPotentialCategories() {
+    let selectedCategories = [];
+    const categories = await g.categories;
+
+    for (let category of categories.categories) {
+      let lowerCategoryName = category.name.toLowerCase();
       let lowerTransactionName = this.transaction.name.toLowerCase();
       let lowerAccountName = this.transaction.account.name.toLowerCase();
 
@@ -61,11 +48,11 @@ export class PendingTransaction extends NikElement {
         lowerTransactionName.includes(lowerCategoryName) ||
         lowerAccountName.includes(lowerCategoryName)
       ) {
-        selectedCategories.push(categorie.id);
+        selectedCategories.push(category.id);
       }
     }
 
-    return selectedCategories;
+    this.selectedCategories = selectedCategories;
   }
 
   async handleTransactionAdd() {
@@ -128,12 +115,12 @@ export class PendingTransaction extends NikElement {
   }
 
   async budgetChange() {
-    if (!this.selectedBudget) {
+    if (!this.budgetsSelect?.selectedBudget) {
       return;
     }
 
-    let users = [this.selectedBudget.user];
-    users.push(...this.selectedBudget.shared_users);
+    let users = [this.budgetsSelect.selectedBudget.user];
+    users.push(...this.budgetsSelect.selectedBudget.shared_users);
     users.sort((a, b) => a.username.localeCompare(b.username));
     this.sharedUsers = users;
   }
@@ -148,31 +135,20 @@ export class PendingTransaction extends NikElement {
     }
   }
 
-  budgetOptionsTemplate() {
-    return this.budgets.map(
-      (b) =>
-        html`<wa-option
-          value=${b.id}
-          ?selected=${b.id === this.transaction.budget_id}
-          ><span>${b.name}</span> (${currency.format(b.total)})</wa-option
-        >`,
-    );
-  }
-
   budgetsTemplate() {
-    return html`<nb-combobox
-      size="s"
-      label="Select Budget"
+    return html`<nb-budgets-select
       id="budgets-select"
-      name="budget"
-      required
+      size="s"
       @input=${this.budgetChange}
-      >${this.budgetOptionsTemplate()}</nb-combobox
-    >`;
+    ></nb-budgets-select>`;
   }
 
   sharedUsersOptionsTemplate() {
-    if (!this.selectedBudget || !this.sharedUsers) {
+    if (
+      !this.expanded ||
+      !this.budgetsSelect?.selectedBudget ||
+      !this.sharedUsers
+    ) {
       return null;
     }
 
@@ -192,7 +168,7 @@ export class PendingTransaction extends NikElement {
       id="user-select"
       label="Select user for this transaction"
       name="user"
-      ?disabled=${!this.selectedBudget}
+      ?disabled=${!this.budgetsSelect?.selectedBudget}
       required
       >${this.sharedUsersOptionsTemplate()}</nb-combobox
     >`;
@@ -261,8 +237,7 @@ export class PendingTransaction extends NikElement {
         ${this.budgetsTemplate()} ${this.sharedUsersSelectTemplate()}
         <nb-categories-select
           size="s"
-          .selected=${this.getPotentialCategories()}
-          .categories=${this.categories}
+          .selected=${this.selectedCategories}
         ></nb-categories-select>
       </form>
       <div class="wa-cluster w-full">

@@ -3,12 +3,15 @@ import { html } from "lit";
 import "./nb-category.mjs";
 import "./nb-radio.mjs";
 import { VARIANT_COLOR_LIST } from "./theme.mjs";
+import { g } from "./global.mjs";
 
 function toUpper(string) {
   return string.charAt(0).toUpperCase() + string.slice(1);
 }
 
 export class CreateCategoryModal extends BaseDialog {
+  existingCategories = [];
+
   static properties = {
     existingCategories: { type: Array },
   };
@@ -23,10 +26,22 @@ export class CreateCategoryModal extends BaseDialog {
     };
   }
 
-  constructor() {
-    super();
+  async init() {
+    let c = await g.categories;
+    this.existingCategories = c.categories;
+    this.requestUpdate();
 
-    this.existingCategories = [];
+    addEventListener("CategoriesUpdated", this);
+  }
+
+  handleEvent(event) {
+    switch (event.type) {
+      case "CategoriesUpdated": {
+        this.existingCategories = event.detail.categories;
+        this.requestUpdate();
+        break;
+      }
+    }
   }
 
   arraysEqual(arr1, arr2) {
@@ -41,30 +56,6 @@ export class CreateCategoryModal extends BaseDialog {
       if (arr1Sorted[i].id !== arr2Sorted[i].id) return false;
     }
     return true;
-  }
-
-  setExistingCategories(newCategories) {
-    if (this.arraysEqual(this.existingCategories, newCategories)) {
-      return;
-    }
-    this.existingCategories = newCategories;
-    this.existingCategories.sort((a, b) => a.name.localeCompare(b.name));
-
-    document.dispatchEvent(
-      new CustomEvent("CategoriesChanged", {
-        bubbles: true,
-        composed: true,
-        detail: { categories: this.existingCategories },
-      }),
-    );
-  }
-
-  async show() {
-    let request = await fetch(GET_CATEGORIES_URL);
-    let newCategories = await request.json();
-    this.setExistingCategories(newCategories);
-
-    super.show();
   }
 
   async handleSubmitClick() {
@@ -85,7 +76,8 @@ export class CreateCategoryModal extends BaseDialog {
     this.submitButton.loading = false;
     this.submitButton.disabled = false;
     this.form.reset();
-    this.setExistingCategories(data.categories);
+
+    g.requestCategories();
   }
 
   render() {
@@ -116,14 +108,11 @@ export class CreateCategoryModal extends BaseDialog {
             </div>
           </div>
           <wa-card
-            ><div>Existing categories</div>
+            ><div>Existing categories:</div>
             <div class="wa-cluster gap-(--wa-space-2xs)!">
               ${this.existingCategories.map(
                 (c) =>
-                  html`<nb-category
-                    name="${c.name}"
-                    color="${c.color}"
-                  ></nb-category>`,
+                  html`<nb-category .category=${c} editable></nb-category>`,
               )}
             </div></wa-card
           >

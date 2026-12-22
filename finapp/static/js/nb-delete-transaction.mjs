@@ -77,11 +77,7 @@ export class DeleteTransactionModal extends BaseDialog {
           <p>Categories:</p>
           <div class="wa-cluster gap-(--wa-space-2xs)!">
             ${this.transaction.categories.map(
-              (c) =>
-                html`<nb-category
-                  name="${c.category.name}"
-                  color="${c.category.color}"
-                ></nb-category>`,
+              (c) => html`<nb-category .category=${c.category}></nb-category>`,
             )}
           </div>
         </div>

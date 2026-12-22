@@ -47,6 +47,7 @@
       const GET_CATEGORIES_URL = "{{ url_for('category_bp.get_categories') }}";
       const CREATE_CATEGORY_URL = "{{ url_for('category_bp.create_category') }}";
 
+
       {% if current_user.is_authenticated %}
         const CURRENT_USER = {{ current_user.to_dict()|tojson }};
         const USER_SETTINGS = {{ user_settings.settings|tojson }};

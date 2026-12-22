@@ -1,12 +1,7 @@
 import { html } from "lit";
 import "./nb-categories-select.mjs";
 import { AddTransactionModal } from "./nb-add-transaction.mjs";
-import "./budgets.mjs";
-
-const currency = new Intl.NumberFormat(undefined, {
-  style: "currency",
-  currency: "USD",
-});
+import "./nb-budgets-select.mjs";
 
 export class EditTransactionModal extends AddTransactionModal {
   static properties = {
@@ -26,45 +21,18 @@ export class EditTransactionModal extends AddTransactionModal {
   };
 
   get selectedBudget() {
-    let currentBudgetId = this.budgetsSelect?.value;
-    if (!currentBudgetId || !this.budgetsSelect) {
-      currentBudgetId = this.transaction.budget_id;
-    }
-
-    let budget = this.budgets.find((b) => b.id == currentBudgetId);
-    return budget;
+    return this.budgetsSelect?.selectedBudget;
   }
 
-  init() {
-    let users = [this.selectedBudget.user];
-    users.push(...this.selectedBudget.shared_users);
+  async init() {
+    await this.updateComplete;
+    await this.budgetsSelect.updateComplete;
+
+    let users = [this.selectedBudget?.user];
+    users.push(...(this.selectedBudget?.shared_users ?? []));
     users.sort((a, b) => a.username.localeCompare(b.username));
+
     this.sharedUsers = users;
-
-    document.addEventListener("BudgetsUpdated", this);
-  }
-
-  handleEvent(event) {
-    switch (event.type) {
-      case "BudgetsUpdated": {
-        const { budgets } = event.detail;
-
-        this.updateBudgets(budgets);
-      }
-    }
-  }
-
-  updateBudgets(budgets) {
-    budgets.sort((a, b) => a.name.localeCompare(b.name));
-
-    this.budgets = [];
-    this.budgets = budgets;
-    this.requestUpdate();
-    this.updateComplete.then(() => {
-      if (this.budgetsSelect.selectedOptions[0]?.updateDefaultLabel()) {
-        this.budgetsSelect.selectionChanged();
-      }
-    });
   }
 
   reset() {
@@ -153,26 +121,12 @@ export class EditTransactionModal extends AddTransactionModal {
     this.reset();
   }
 
-  budgetOptionsTemplate() {
-    return this.budgets.map(
-      (b) =>
-        html`<wa-option
-          value=${b.id}
-          ?selected=${b.id === this.transaction.budget_id}
-          ><span>${b.name}</span> (${currency.format(b.total)})</wa-option
-        >`,
-    );
-  }
-
   budgetsTemplate() {
-    return html`<nb-combobox
-      label="Select Budget"
+    return html`<nb-budgets-select
       id="budgets-select"
-      name="budget"
-      required
+      selected=${this.transaction.budget_id}
       @input=${this.budgetChange}
-      >${this.budgetOptionsTemplate()}</nb-combobox
-    >`;
+    ></nb-budgets-select>`;
   }
 
   sharedUsersOptionsTemplate() {
@@ -255,7 +209,6 @@ export class EditTransactionModal extends AddTransactionModal {
         <div>
           <nb-categories-select
             .selected=${this.transaction.categories.map((c) => c.category_id)}
-            .categories=${this.categories}
           ></nb-categories-select>
           <wa-button
             appearance="plain"

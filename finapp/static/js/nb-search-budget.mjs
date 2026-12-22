@@ -440,9 +440,7 @@ export class SearchBudget extends NikElement {
           Add new search term
         </wa-button>
       </div>
-      <nb-categories-select
-        .categories=${this.categories}
-      ></nb-categories-select>
+      <nb-categories-select></nb-categories-select>
       <div class="">${this.searchAmountTemplate()}</div>
       <div class="">${this.dateTemplate()}</div>
     </div> `;

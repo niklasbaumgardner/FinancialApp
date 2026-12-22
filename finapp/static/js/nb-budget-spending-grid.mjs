@@ -286,10 +286,7 @@ class BudgetSpendingGrid extends NikElement {
           if (row.url) {
             return html`<a href=${this.getCurrentURL(row.url)}>${row.name}</a>`;
           } else if (row.name && row.color) {
-            return html`<nb-category
-              name=${row.name}
-              color=${row.color}
-            ></nb-category>`;
+            return html`<nb-category .category=${row}></nb-category>`;
           }
           return row.name;
         },

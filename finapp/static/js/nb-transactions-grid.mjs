@@ -363,11 +363,7 @@ export class TransactionsGrid extends NikElement {
             class="wa-cluster w-full h-full gap-(--wa-space-2xs)! items-center p-(--wa-space-2xs)"
           >
             ${categories.map(
-              (c) =>
-                html`<nb-category
-                  name=${c.category.name}
-                  color=${c.category.color}
-                ></nb-category>`,
+              (c) => html`<nb-category .category=${c.category}></nb-category>`,
             )}
           </div>`;
         },

@@ -67,7 +67,7 @@ export class ViewBudget extends NikElement {
 
     document.addEventListener("RequestNewPages", this);
     document.addEventListener("SortingChanged", this);
-    document.addEventListener("CategoriesChanged", this);
+    document.addEventListener("CategoriesUpdated", this);
   }
 
   handleEvent(event) {
@@ -78,8 +78,8 @@ export class ViewBudget extends NikElement {
       case "SortingChanged":
         this.handleSortingChanged(event);
         break;
-      case "CategoriesChanged":
-        this.handleCategoriesChanged(event);
+      case "CategoriesUpdated":
+        this.handleCategoriesUpdated(event);
         break;
     }
   }
@@ -101,13 +101,13 @@ export class ViewBudget extends NikElement {
     });
   }
 
-  handleCategoriesChanged(event) {
-    let { categories } = event.detail;
-    if (!categories) {
+  handleCategoriesUpdated(event) {
+    let { active } = event.detail;
+    if (!active) {
       return;
     }
 
-    this.categories = categories;
+    this.categories = active;
 
     let transcationEls = document.querySelectorAll("nb-transaction");
     for (let t of transcationEls) {
@@ -396,9 +396,7 @@ export class ViewBudget extends NikElement {
           </div>
           ${this.sharedUsersSelectTemplate()}
           <div>
-            <nb-categories-select
-              .categories=${this.categories}
-            ></nb-categories-select>
+            <nb-categories-select></nb-categories-select>
             <wa-button
               appearance="plain"
               variant="brand"

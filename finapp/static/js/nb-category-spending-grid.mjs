@@ -163,10 +163,7 @@ class CategorySpendingGrid extends NikElement {
         filterType: "set",
         formatter: (_, row) => {
           if (row.name && row.color) {
-            return html`<nb-category
-              name=${row.name}
-              color=${row.color}
-            ></nb-category>`;
+            return html`<nb-category .category=${row}></nb-category>`;
           }
           return row.value;
         },

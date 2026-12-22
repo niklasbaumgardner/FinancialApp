@@ -33,6 +33,19 @@ nb-category {
       border-width: 0;
     }
   }
+
+  wa-input {
+    &::part(input-wrapper) {
+      border: 0px;
+    }
+
+    &::part(input) {
+      background-color: var(--nb-category-background-color);
+      border-color: var(--nb-category-border-color);
+      color: var(--nb-category-color);
+      field-sizing: content;
+    }
+  }
 }
 
 .red {

@@ -2,16 +2,10 @@ import { BaseDialog } from "./nb-base-dialog.mjs";
 import { html } from "lit";
 import "./nb-categories-select.mjs";
 import "./nb-pending-transaction.mjs";
-import "./budgets.mjs";
+import "./nb-budgets-select.mjs";
 
-const currency = new Intl.NumberFormat(undefined, {
-  style: "currency",
-  currency: "USD",
-});
 export class AddTransactionModal extends BaseDialog {
   static properties = {
-    budgets: { type: Array },
-    categories: { type: Array },
     sharedUsers: { type: Array },
     pendingTransactions: { type: Array },
     pendingTabShown: { type: Boolean },
@@ -30,16 +24,6 @@ export class AddTransactionModal extends BaseDialog {
     pendingTransactionEls: { all: "nb-pending-transaction" },
   };
 
-  get selectedBudget() {
-    let currentBudgetId = this.budgetsSelect?.value;
-    if (!currentBudgetId) {
-      return null;
-    }
-
-    let budget = this.budgets.find((b) => b.id == currentBudgetId);
-    return budget;
-  }
-
   get showPendingTransactions() {
     return CURRENT_USER.credentials?.exists || this.pendingTransactions.length;
   }
@@ -48,12 +32,6 @@ export class AddTransactionModal extends BaseDialog {
     super();
 
     this.pendingTransactions = [];
-  }
-
-  init() {
-    this.budgets.sort((a, b) => a.name.localeCompare(b.name));
-
-    document.addEventListener("BudgetsUpdated", this);
   }
 
   show() {
@@ -65,29 +43,6 @@ export class AddTransactionModal extends BaseDialog {
       this.handleRefreshPendingTransactionsClick();
     }
     this.previousOpen = now;
-  }
-
-  handleEvent(event) {
-    switch (event.type) {
-      case "BudgetsUpdated": {
-        const { active } = event.detail;
-
-        this.updateBudgets(active);
-      }
-    }
-  }
-
-  updateBudgets(budgets) {
-    budgets.sort((a, b) => a.name.localeCompare(b.name));
-
-    this.budgets = [];
-    this.budgets = budgets;
-    this.requestUpdate();
-    this.updateComplete.then(() => {
-      if (this.budgetsSelect.selectedOptions[0]?.updateDefaultLabel()) {
-        this.budgetsSelect.selectionChanged();
-      }
-    });
   }
 
   reset() {
@@ -108,10 +63,13 @@ export class AddTransactionModal extends BaseDialog {
 
     let formData = new FormData(this.form);
 
-    let response = await fetch(this.selectedBudget.add_transaction_url, {
-      method: "POST",
-      body: formData,
-    });
+    let response = await fetch(
+      this.budgetsSelect.selectedBudget.add_transaction_url,
+      {
+        method: "POST",
+        body: formData,
+      },
+    );
 
     let { transaction } = await response.json();
 
@@ -132,12 +90,12 @@ export class AddTransactionModal extends BaseDialog {
   }
 
   async budgetChange() {
-    if (!this.selectedBudget) {
+    if (!this.budgetsSelect?.selectedBudget) {
       return;
     }
 
-    let users = [this.selectedBudget.user];
-    users.push(...this.selectedBudget.shared_users);
+    let users = [this.budgetsSelect.selectedBudget.user];
+    users.push(...this.budgetsSelect.selectedBudget.shared_users);
     users.sort((a, b) => a.username.localeCompare(b.username));
     this.sharedUsers = users;
   }
@@ -146,23 +104,11 @@ export class AddTransactionModal extends BaseDialog {
     document.querySelector("nb-category-modal").show();
   }
 
-  budgetOptionsTemplate() {
-    return this.budgets.map(
-      (b) =>
-        html`<wa-option value=${b.id}
-          ><span>${b.name}</span> (${currency.format(b.total)})</wa-option
-        >`,
-    );
-  }
-
   budgetsTemplate() {
-    return html`<nb-combobox
-      label="Select Budget"
+    return html`<nb-budgets-select
       id="budgets-select"
-      required
       @input=${this.budgetChange}
-      >${this.budgetOptionsTemplate()}</nb-combobox
-    >`;
+    ></nb-budgets-select>`;
   }
 
   sharedUsersOptionsTemplate() {
@@ -302,9 +248,7 @@ export class AddTransactionModal extends BaseDialog {
       </div>
       ${this.budgetsTemplate()} ${this.sharedUsersSelectTemplate()}
       <div>
-        <nb-categories-select
-          .categories=${this.categories}
-        ></nb-categories-select>
+        <nb-categories-select></nb-categories-select>
         <wa-button
           appearance="plain"
           variant="brand"
@@ -325,8 +269,6 @@ export class AddTransactionModal extends BaseDialog {
       (t) =>
         html`<nb-pending-transaction
           .transaction=${t}
-          .budgets=${this.budgets}
-          .categories=${this.categories}
         ></nb-pending-transaction>`,
     );
   }

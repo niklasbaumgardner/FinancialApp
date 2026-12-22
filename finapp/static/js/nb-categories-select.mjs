@@ -3,6 +3,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { Combobox } from "./nb-combobox.mjs";
 import { NikElement } from "./nik-element.mjs";
 import "./nb-category.mjs";
+import { g } from "./global.mjs";
 
 let sheetPromise;
 function getCategorySheet() {
@@ -41,8 +42,7 @@ export class BaseCombobox extends Combobox {
     let nbCategory = slOption.querySelector("nb-category");
 
     return html`<nb-category
-      name=${nbCategory.name}
-      color=${nbCategory.color}
+      .category=${nbCategory.category}
       removable
     ></nb-category>`;
   }
@@ -89,6 +89,8 @@ export class BaseCombobox extends Combobox {
 customElements.define("nb-base-combobox", BaseCombobox);
 
 export class CategoriesSelect extends NikElement {
+  categories = [];
+
   static properties = {
     categories: { type: Array },
     value: { type: Array },
@@ -112,8 +114,22 @@ export class CategoriesSelect extends NikElement {
     }
   }
 
-  init() {
-    this.categories.sort((a, b) => a.name.localeCompare(b.name));
+  async init() {
+    let categories = await g.categories;
+    this.categories = categories.active;
+    this.requestUpdate();
+
+    addEventListener("CategoriesUpdated", this);
+  }
+
+  handleEvent(event) {
+    switch (event.type) {
+      case "CategoriesUpdated": {
+        this.categories = event.detail.active;
+        this.requestUpdate();
+        break;
+      }
+    }
   }
 
   render() {
@@ -129,7 +145,7 @@ export class CategoriesSelect extends NikElement {
           html`<wa-option
             value="${c.id}"
             ?selected=${this.selected?.includes(c.id)}
-            ><nb-category name="${c.name}" color="${c.color}"></nb-category
+            ><nb-category .category=${c}></nb-category
           ></wa-option>`,
       )}</nb-base-combobox
     >`;

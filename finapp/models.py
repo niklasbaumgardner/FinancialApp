@@ -281,10 +281,16 @@ class Category(BaseModel, SqidSerializerMixin):
     __tablename__ = "category"
     __table_args__ = (UniqueConstraint("user_id", "name"),)
 
+    serialize_rules = ("edit_url",)
+
     id: Mapped[int_pk]
     user_id: Mapped[user_fk]
     name: Mapped[str]
     color: Mapped[str]
+    is_active: Mapped[bool]
+
+    def edit_url(self) -> str:
+        return url_for("category_bp.update_category", sqid=self.sqid_id())
 
 
 class TransactionCategory(BaseModel, SqidSerializerMixin):
