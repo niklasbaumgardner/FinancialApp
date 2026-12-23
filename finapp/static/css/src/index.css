@@ -146,3 +146,9 @@ nb-transaction-actions {
 wa-dialog::part(dialog) {
   overflow: hidden;
 }
+
+nb-budgets-select {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}

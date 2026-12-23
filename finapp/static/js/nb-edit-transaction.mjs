@@ -124,8 +124,9 @@ export class EditTransactionModal extends AddTransactionModal {
   budgetsTemplate() {
     return html`<nb-budgets-select
       id="budgets-select"
-      selected=${this.transaction.budget_id}
-      @input=${this.budgetChange}
+      with-users
+      selectedBudget=${this.transaction.budget_id}
+      selectedUser=${this.transaction.user_id}
     ></nb-budgets-select>`;
   }
 
@@ -205,7 +206,7 @@ export class EditTransactionModal extends AddTransactionModal {
             ></wa-input>
           </div>
         </div>
-        ${this.budgetsTemplate()} ${this.sharedUsersSelectTemplate()}
+        ${this.budgetsTemplate()}
         <div>
           <nb-categories-select
             .selected=${this.transaction.categories.map((c) => c.category_id)}

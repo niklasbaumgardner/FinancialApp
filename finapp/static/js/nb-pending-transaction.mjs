@@ -139,7 +139,7 @@ export class PendingTransaction extends NikElement {
     return html`<nb-budgets-select
       id="budgets-select"
       size="s"
-      @input=${this.budgetChange}
+      with-users
     ></nb-budgets-select>`;
   }
 
@@ -234,7 +234,7 @@ export class PendingTransaction extends NikElement {
             ></wa-input>
           </div>
         </div>
-        ${this.budgetsTemplate()} ${this.sharedUsersSelectTemplate()}
+        ${this.budgetsTemplate()}
         <nb-categories-select
           size="s"
           .selected=${this.selectedCategories}

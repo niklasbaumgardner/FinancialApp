@@ -89,8 +89,6 @@ export class BaseCombobox extends Combobox {
 customElements.define("nb-base-combobox", BaseCombobox);
 
 export class CategoriesSelect extends NikElement {
-  categories = [];
-
   static properties = {
     categories: { type: Array },
     value: { type: Array },
@@ -102,6 +100,12 @@ export class CategoriesSelect extends NikElement {
     return {
       select: "nb-base-combobox",
     };
+  }
+
+  constructor() {
+    super();
+
+    this.categories = [];
   }
 
   get value() {

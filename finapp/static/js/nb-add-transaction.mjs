@@ -48,7 +48,7 @@ export class AddTransactionModal extends BaseDialog {
   reset() {
     this.submitButton.loading = false;
     this.submitButton.disabled = false;
-    this.sharedUsers = [];
+    this.budgetsSelect.reset();
     this.form.reset();
     this.hide();
   }
@@ -89,25 +89,14 @@ export class AddTransactionModal extends BaseDialog {
     this.reset();
   }
 
-  async budgetChange() {
-    if (!this.budgetsSelect?.selectedBudget) {
-      return;
-    }
-
-    let users = [this.budgetsSelect.selectedBudget.user];
-    users.push(...this.budgetsSelect.selectedBudget.shared_users);
-    users.sort((a, b) => a.username.localeCompare(b.username));
-    this.sharedUsers = users;
-  }
-
   openCategoriesModal() {
     document.querySelector("nb-category-modal").show();
   }
 
   budgetsTemplate() {
     return html`<nb-budgets-select
+      with-users
       id="budgets-select"
-      @input=${this.budgetChange}
     ></nb-budgets-select>`;
   }
 
@@ -246,7 +235,7 @@ export class AddTransactionModal extends BaseDialog {
           ></wa-input>
         </div>
       </div>
-      ${this.budgetsTemplate()} ${this.sharedUsersSelectTemplate()}
+      ${this.budgetsTemplate()}
       <div>
         <nb-categories-select></nb-categories-select>
         <wa-button
