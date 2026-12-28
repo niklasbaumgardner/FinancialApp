@@ -172,7 +172,7 @@ export class TransactionsGrid extends NikElement {
     this.filterReset = filters.length === 0 && search.length === 0;
   }
 
-  async updateFooterSum() {
+  async updateFooterSum(total) {
     await this.waGrid.updateComplete;
 
     queueMicrotask(() => {
@@ -186,7 +186,10 @@ export class TransactionsGrid extends NikElement {
       const pager = footer?.querySelector("wa-pagination");
 
       if (!footer) {
-        this.updateFooterSum();
+        if (total > 0) {
+          this.updateFooterSum(total);
+        }
+
         return;
       }
 
@@ -441,7 +444,7 @@ export class TransactionsGrid extends NikElement {
       } = await response.json();
 
       this.total_sum = total_sum;
-      this.updateFooterSum();
+      this.updateFooterSum(total);
 
       this.setCurrentPage(actualPage, { sort, filters });
 
