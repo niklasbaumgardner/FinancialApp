@@ -53,6 +53,7 @@ export class PendingTransaction extends NikElement {
     }
 
     this.selectedCategories = selectedCategories;
+    this.requestUpdate();
   }
 
   async handleTransactionAdd() {
@@ -260,7 +261,10 @@ export class PendingTransaction extends NikElement {
 
     return html`<wa-details
       name="pending-transaction"
-      @wa-show=${() => (this.expanded = true)}
+      @wa-show=${() => {
+        this.expanded = true;
+        this.getPotentialCategories();
+      }}
       ><div class="wa-stack gap-(--wa-space-xs)! w-full" slot="summary">
         <span
           ><b class="wa-split"

@@ -129,7 +129,7 @@ export class AddTransactionModal extends BaseDialog {
       el.deletePendingTransactionModal?.remove();
       el.deletePendingTransactionModal = null;
     });
-    this.pendingTransactions = new Array(pendingTransactions.length).fill({});
+    this.pendingTransactions = [];
     this.updateComplete.then(() => {
       this.pendingTransactions = pendingTransactions;
     });
