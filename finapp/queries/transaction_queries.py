@@ -663,6 +663,7 @@ def data_grid(sort, filters, search, page, page_size):
     for o in filters:
         value = o["value"]
         if type(value) == str:
+            value = value.strip()
             if o["id"] == "budget":
                 stmt = join_once(
                     stmt,
