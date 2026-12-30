@@ -797,7 +797,7 @@ ${s}
       ?disabled=${!this.selectedBudget}
       required
       >${this.sharedUsersOptionsTemplate()}</nb-combobox
-    >`}setPendingTransactions(t){this.pendingTransactionEls.forEach(e=>{e.deletePendingTransactionModal?.remove(),e.deletePendingTransactionModal=null}),this.pendingTransactions=[],this.updateComplete.then(()=>{this.pendingTransactions=t})}async handleRefreshPendingTransactionsClick(){this.refreshPendingButton.loading=!0,this.refreshPendingButton.disabled=!0;let e=await(await fetch(API_SYNC_SIMPLEFIN_TRANSACTIONS_URL)).json(),{pending_transactions:s}=e;this.setPendingTransactions(s),document.dispatchEvent(new CustomEvent("UpdatePendingTransactions",{bubbles:!0,composed:!0,detail:{pendingTransactions:s}})),this.refreshPendingButton.loading=!1,this.refreshPendingButton.disabled=!1}tabGroupTemplate(){return this.showPendingTransactions?L`<wa-tab-group
+    >`}async setPendingTransactions(t){if(this.pendingTransactionEls.forEach(e=>{e.deletePendingTransactionModal?.remove(),e.deletePendingTransactionModal=null}),this.pendingTransactions=[],await this.updateComplete,this.pendingTransactions=t,await this.updateComplete,this.lastFocusedIndex){let e=this.pendingTransactionEls[this.lastFocusedIndex];await e.updateComplete,e.firstElementChild.shadowRoot.querySelector("summary").focus({focusVisible:!0})}}async handleRefreshPendingTransactionsClick(){this.refreshPendingButton.loading=!0,this.refreshPendingButton.disabled=!0;let e=await(await fetch(API_SYNC_SIMPLEFIN_TRANSACTIONS_URL)).json(),{pending_transactions:s}=e;this.setPendingTransactions(s),document.dispatchEvent(new CustomEvent("UpdatePendingTransactions",{bubbles:!0,composed:!0,detail:{pendingTransactions:s}})),this.refreshPendingButton.loading=!1,this.refreshPendingButton.disabled=!1}handleFocus(t){let e=t.target.closest("nb-pending-transaction");this.lastFocusedIndex=this.pendingTransactions.indexOf(e.transaction)}tabGroupTemplate(){return this.showPendingTransactions?L`<wa-tab-group
         id="transactions-tab-group"
         @wa-tab-show=${t=>{t.detail.name==="pending"&&(this.pendingTabShown=!0)}}
       >
@@ -817,7 +817,9 @@ ${s}
               class="w-full"
               >Refresh Pending Transactions</wa-button
             >
-            <div>${this.pendingTransactionsTemplate()}</div>
+            <div @focusin=${this.handleFocus}>
+              ${this.pendingTransactionsTemplate()}
+            </div>
           </div></wa-tab-panel
         >
       </wa-tab-group>`:this.newTransactionTemplate()}newTransactionTemplate(){return L`<form class="wa-stack">
@@ -2503,4 +2505,4 @@ ${s}
 
       ${this.transactionsTemplate()}
     </div>`}};customElements.define("nb-view-external-transactions",Gv);
-//# sourceMappingURL=nb.XXIU2HOJ.mjs.map
+//# sourceMappingURL=nb.6ZBUIKT7.mjs.map

@@ -124,15 +124,26 @@ export class AddTransactionModal extends BaseDialog {
     >`;
   }
 
-  setPendingTransactions(pendingTransactions) {
+  async setPendingTransactions(pendingTransactions) {
     this.pendingTransactionEls.forEach((el) => {
       el.deletePendingTransactionModal?.remove();
       el.deletePendingTransactionModal = null;
     });
     this.pendingTransactions = [];
-    this.updateComplete.then(() => {
-      this.pendingTransactions = pendingTransactions;
-    });
+    await this.updateComplete;
+    this.pendingTransactions = pendingTransactions;
+    await this.updateComplete;
+
+    if (this.lastFocusedIndex) {
+      let pendingTransaction =
+        this.pendingTransactionEls[this.lastFocusedIndex];
+
+      await pendingTransaction.updateComplete;
+
+      pendingTransaction.firstElementChild.shadowRoot
+        .querySelector("summary")
+        .focus({ focusVisible: true });
+    }
   }
 
   async handleRefreshPendingTransactionsClick() {
@@ -155,6 +166,13 @@ export class AddTransactionModal extends BaseDialog {
 
     this.refreshPendingButton.loading = false;
     this.refreshPendingButton.disabled = false;
+  }
+
+  handleFocus(event) {
+    let pendingTransaction = event.target.closest("nb-pending-transaction");
+    this.lastFocusedIndex = this.pendingTransactions.indexOf(
+      pendingTransaction.transaction,
+    );
   }
 
   tabGroupTemplate() {
@@ -183,7 +201,9 @@ export class AddTransactionModal extends BaseDialog {
               class="w-full"
               >Refresh Pending Transactions</wa-button
             >
-            <div>${this.pendingTransactionsTemplate()}</div>
+            <div @focusin=${this.handleFocus}>
+              ${this.pendingTransactionsTemplate()}
+            </div>
           </div></wa-tab-panel
         >
       </wa-tab-group>`;
